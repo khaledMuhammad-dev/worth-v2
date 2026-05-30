@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { RefreshCw, Lock, Unlock } from 'lucide-react'
@@ -16,6 +17,7 @@ interface SlugFieldProps {
 }
 
 export function SlugField({ value, onChange, sourceEN, error, hint, className }: SlugFieldProps) {
+  const { t } = useTranslation('admin')
   const [locked, setLocked] = useState(!!value)
 
   function regenerate() {
@@ -36,7 +38,7 @@ export function SlugField({ value, onChange, sourceEN, error, hint, className }:
           <Input
             value={value}
             onChange={(e) => handleChange(e.target.value)}
-            placeholder="my-post-slug"
+            placeholder={t('forms.slugPlaceholder')}
             className="font-mono text-sm pe-9"
           />
           <Button
@@ -50,7 +52,7 @@ export function SlugField({ value, onChange, sourceEN, error, hint, className }:
           </Button>
         </div>
         {sourceEN && (
-          <Button type="button" variant="secondary" size="icon" onClick={regenerate} title="Regenerate from title">
+          <Button type="button" variant="secondary" size="icon" onClick={regenerate} title={t('forms.regenerateFromTitle')}>
             <RefreshCw className="h-4 w-4" />
           </Button>
         )}

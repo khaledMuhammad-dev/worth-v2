@@ -1,6 +1,7 @@
 'use client'
 
 import { useFormContext, useWatch, type FieldErrors } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Sparkles } from 'lucide-react'
 
 interface AccentWordFieldProps {
@@ -23,6 +24,7 @@ function getNestedError(errors: FieldErrors, path: string): { message?: string }
 export function AccentWordField({
   nameEN, nameAR, headingEN, headingAR,
 }: AccentWordFieldProps) {
+  const { t } = useTranslation('admin')
   const { register, formState: { errors } } = useFormContext()
 
   const currentHeadingEN = useWatch({ name: headingEN }) as string | undefined
@@ -52,22 +54,22 @@ export function AccentWordField({
       <div className="flex items-center gap-2 flex-wrap">
         <Sparkles className="h-4 w-4 text-primary shrink-0" />
         <span className="text-sm font-semibold dark:text-sop-foreground">
-          Accent Word
+          {t('forms.accentWord')}
         </span>
         <span className="text-xs dark:text-sop-muted">
-          — the word that glows orange in the heading
+          {t('forms.accentWordHint')}
         </span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label className="text-xs font-medium dark:text-sop-muted uppercase tracking-wider">
-            Accent Word (EN)
+            {t('forms.accentWordEN')}
           </label>
           <input
             {...register(nameEN)}
             dir="ltr"
-            placeholder="e.g. story"
+            placeholder={t('forms.accentWordPlaceholderEN')}
             className="w-full rounded-lg border px-3 py-2 text-sm dark:bg-sop-bg dark:border-sop-border dark:text-sop-foreground dark:placeholder:text-sop-subtle focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
           />
           {enError?.message && (
@@ -77,12 +79,12 @@ export function AccentWordField({
 
         <div className="space-y-1.5">
           <label className="text-xs font-medium dark:text-sop-muted uppercase tracking-wider">
-            Accent Word (AR)
+            {t('forms.accentWordAR')}
           </label>
           <input
             {...register(nameAR)}
             dir="rtl"
-            placeholder="مثال: قصة"
+            placeholder={t('forms.accentWordPlaceholderAR')}
             className="w-full rounded-lg border px-3 py-2 text-sm font-arabic dark:bg-sop-bg dark:border-sop-border dark:text-sop-foreground dark:placeholder:text-sop-subtle focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-right"
           />
           {arError?.message && (
@@ -94,7 +96,7 @@ export function AccentWordField({
       {(currentHeadingEN || currentHeadingAR) && (
         <div className="space-y-2 pt-2 border-t dark:border-sop-border">
           <p className="text-xs dark:text-sop-subtle uppercase tracking-wider">
-            Preview
+            {t('forms.preview')}
           </p>
 
           {currentHeadingEN && (

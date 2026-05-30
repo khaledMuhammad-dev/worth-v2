@@ -1,7 +1,10 @@
 'use client'
+import { useTranslation } from 'react-i18next'
 import { ContentForm } from '@/components/admin/content/ContentForm'
 
 export default function ServicesContentPage() {
+  const { t } = useTranslation('admin')
+
   return (
     <ContentForm
       page="services"
@@ -9,11 +12,15 @@ export default function ServicesContentPage() {
       fields={[
         {
           nameEN: 'heroTitleEN', nameAR: 'heroTitleAR',
-          labelEN: 'Hero Title (EN)', labelAR: 'Hero Title (AR)',
+          labelEN: t('servicesContent.heroTitleEN'), labelAR: t('servicesContent.heroTitleAR'),
           type: 'input',
           accentWord: { nameEN: 'heroAccentWordEN', nameAR: 'heroAccentWordAR' },
         },
-        { nameEN: 'heroSubtitleEN', nameAR: 'heroSubtitleAR', labelEN: 'Hero Subtitle (EN)', labelAR: 'Hero Subtitle (AR)', type: 'textarea', rows: 2 },
+        {
+          nameEN: 'heroSubtitleEN', nameAR: 'heroSubtitleAR',
+          labelEN: t('servicesContent.heroSubtitleEN'), labelAR: t('servicesContent.heroSubtitleAR'),
+          type: 'textarea', rows: 2,
+        },
       ]}
     />
   )

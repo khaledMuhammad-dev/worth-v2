@@ -83,17 +83,16 @@ export function HomeContentForm() {
         <form onSubmit={handleSubmit(onSubmit)}>
           <Tabs defaultValue="hero">
             <TabsList className="mb-4 flex-wrap h-auto">
-              <TabsTrigger value="hero">Hero</TabsTrigger>
-              <TabsTrigger value="services">Services</TabsTrigger>
-              <TabsTrigger value="process">Process</TabsTrigger>
-              <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
-              <TabsTrigger value="cta">CTA</TabsTrigger>
-              <TabsTrigger value="seo">SEO</TabsTrigger>
+              <TabsTrigger value="hero">{t('homeContent.tabs.hero')}</TabsTrigger>
+              <TabsTrigger value="services">{t('homeContent.tabs.services')}</TabsTrigger>
+              <TabsTrigger value="process">{t('homeContent.tabs.process')}</TabsTrigger>
+              <TabsTrigger value="testimonials">{t('homeContent.tabs.testimonials')}</TabsTrigger>
+              <TabsTrigger value="cta">{t('homeContent.tabs.cta')}</TabsTrigger>
+              <TabsTrigger value="seo">{t('homeContent.tabs.seo')}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="hero" className="space-y-6">
-              <SectionCard
-                title="Heading"
+              <SectionCard title={t('forms.heading')}
                 badge={
                   <TranslationBadge
                     enValue={watch('hero.headingEN')}
@@ -102,8 +101,8 @@ export function HomeContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('hero.headingEN') ?? ''}
                   valueAR={watch('hero.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.headingEN', v, { shouldDirty: true })}
@@ -118,10 +117,10 @@ export function HomeContentForm() {
                 />
               </SectionCard>
 
-              <SectionCard title="Subheading">
+              <SectionCard title={t('forms.subheading')}>
                 <LocaleField
-                  labelEN="Subheading (EN)"
-                  labelAR="Subheading (AR)"
+                  labelEN={t('forms.subheadingEN')}
+                  labelAR={t('forms.subheadingAR')}
                   valueEN={watch('hero.subheadingEN') ?? ''}
                   valueAR={watch('hero.subheadingAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.subheadingEN', v, { shouldDirty: true })}
@@ -131,30 +130,30 @@ export function HomeContentForm() {
                 />
               </SectionCard>
 
-              <SectionCard title="Primary CTA">
+              <SectionCard title={t('forms.primaryCta')}>
                 <LocaleField
-                  labelEN="Button Label (EN)"
-                  labelAR="Button Label (AR)"
+                  labelEN={t('forms.buttonLabelEN')}
+                  labelAR={t('forms.buttonLabelAR')}
                   valueEN={watch('hero.primaryCtaEN') ?? ''}
                   valueAR={watch('hero.primaryCtaAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.primaryCtaEN', v, { shouldDirty: true })}
                   onChangeAR={(v) => setValue('hero.primaryCtaAR', v, { shouldDirty: true })}
                 />
-                <FormField label="Link / href" error={errors.hero?.primaryCtaHref?.message}>
+                <FormField label={t('forms.linkHref')} error={errors.hero?.primaryCtaHref?.message}>
                   <Input {...register('hero.primaryCtaHref')} placeholder="/contact" />
                 </FormField>
               </SectionCard>
 
-              <SectionCard title="Secondary CTA">
+              <SectionCard title={t('forms.secondaryCta')}>
                 <LocaleField
-                  labelEN="Button Label (EN)"
-                  labelAR="Button Label (AR)"
+                  labelEN={t('forms.buttonLabelEN')}
+                  labelAR={t('forms.buttonLabelAR')}
                   valueEN={watch('hero.secondaryCtaEN') ?? ''}
                   valueAR={watch('hero.secondaryCtaAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.secondaryCtaEN', v, { shouldDirty: true })}
                   onChangeAR={(v) => setValue('hero.secondaryCtaAR', v, { shouldDirty: true })}
                 />
-                <FormField label="Link / href" error={errors.hero?.secondaryCtaHref?.message}>
+                <FormField label={t('forms.linkHref')} error={errors.hero?.secondaryCtaHref?.message}>
                   <Input {...register('hero.secondaryCtaHref')} placeholder="/work" />
                 </FormField>
               </SectionCard>
@@ -162,7 +161,7 @@ export function HomeContentForm() {
 
             <TabsContent value="services" className="space-y-6">
               <SectionCard
-                title="Section Heading"
+                title={t('forms.sectionHeading')}
                 badge={
                   <TranslationBadge
                     enValue={watch('services.headingEN')}
@@ -171,8 +170,8 @@ export function HomeContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('services.headingEN') ?? ''}
                   valueAR={watch('services.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('services.headingEN', v, { shouldDirty: true })}
@@ -189,7 +188,7 @@ export function HomeContentForm() {
 
             <TabsContent value="process" className="space-y-6">
               <SectionCard
-                title="Section Heading"
+                title={t('forms.sectionHeading')}
                 badge={
                   <TranslationBadge
                     enValue={watch('process.headingEN')}
@@ -198,8 +197,8 @@ export function HomeContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('process.headingEN') ?? ''}
                   valueAR={watch('process.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('process.headingEN', v, { shouldDirty: true })}
@@ -216,7 +215,7 @@ export function HomeContentForm() {
 
             <TabsContent value="testimonials" className="space-y-6">
               <SectionCard
-                title="Section Heading"
+                title={t('forms.sectionHeading')}
                 badge={
                   <TranslationBadge
                     enValue={watch('testimonials.headingEN')}
@@ -225,8 +224,8 @@ export function HomeContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('testimonials.headingEN') ?? ''}
                   valueAR={watch('testimonials.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('testimonials.headingEN', v, { shouldDirty: true })}
@@ -243,7 +242,7 @@ export function HomeContentForm() {
 
             <TabsContent value="cta" className="space-y-6">
               <SectionCard
-                title="CTA Banner"
+                title={t('forms.ctaBanner')}
                 badge={
                   <TranslationBadge
                     enValue={watch('cta.headingEN')}
@@ -252,8 +251,8 @@ export function HomeContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('cta.headingEN') ?? ''}
                   valueAR={watch('cta.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('cta.headingEN', v, { shouldDirty: true })}
@@ -266,14 +265,14 @@ export function HomeContentForm() {
                   headingAR="cta.headingAR"
                 />
                 <LocaleField
-                  labelEN="Button Label (EN)"
-                  labelAR="Button Label (AR)"
+                  labelEN={t('forms.buttonLabelEN')}
+                  labelAR={t('forms.buttonLabelAR')}
                   valueEN={watch('cta.buttonEN') ?? ''}
                   valueAR={watch('cta.buttonAR') ?? ''}
                   onChangeEN={(v) => setValue('cta.buttonEN', v, { shouldDirty: true })}
                   onChangeAR={(v) => setValue('cta.buttonAR', v, { shouldDirty: true })}
                 />
-                <FormField label="Button href">
+                <FormField label={t('forms.buttonHref')}>
                   <Input {...register('cta.buttonHref')} placeholder="/contact" />
                 </FormField>
               </SectionCard>

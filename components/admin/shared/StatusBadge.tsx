@@ -1,4 +1,7 @@
+'use client'
+
 import { cn } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
 interface StatusBadgeProps {
   status:    string
@@ -26,16 +29,41 @@ const STATUS_STYLES: Record<string, string> = {
   rescheduled: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
 }
 
+const STATUS_LABEL_KEYS: Record<string, string> = {
+  published:   'blog.published',
+  draft:       'blog.draft',
+  scheduled:   'blog.scheduled',
+  active:      'users.active',
+  inactive:    'users.inactive',
+  super_admin: 'users.super_admin',
+  admin:       'users.admin',
+  editor:      'users.editor',
+  viewer:      'users.viewer',
+  new:         'contacts.statuses.new',
+  contacted:   'contacts.statuses.contacted',
+  converted:   'contacts.statuses.converted',
+  rejected:    'contacts.statuses.rejected',
+  no_answer:   'contacts.statuses.no_answer',
+  rescheduled: 'contacts.statuses.rescheduled',
+  info:        'activity.info',
+  warning:     'activity.warning',
+  critical:    'activity.critical',
+}
+
 export function StatusBadge({ status, className }: StatusBadgeProps) {
-  const style = STATUS_STYLES[status.toLowerCase()] ?? STATUS_STYLES.info
+  const { t } = useTranslation('admin')
+  const key = status.toLowerCase()
+  const style = STATUS_STYLES[key] ?? STATUS_STYLES.info
+  const labelKey = STATUS_LABEL_KEYS[key]
+  const label = labelKey ? t(labelKey) : status.replace(/_/g, ' ')
 
   return (
     <span className={cn(
-      'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize',
+      'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium',
       style,
       className
     )}>
-      {status}
+      {label}
     </span>
   )
 }

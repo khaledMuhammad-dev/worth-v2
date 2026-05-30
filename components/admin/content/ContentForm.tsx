@@ -82,8 +82,8 @@ export function ContentForm({ page, siteHref, fields, includesSeo = true }: Cont
         <form onSubmit={handleSubmit(onSubmit)}>
           <Tabs defaultValue="content">
             <TabsList className="mb-4">
-              <TabsTrigger value="content">Content</TabsTrigger>
-              {includesSeo && <TabsTrigger value="seo">SEO</TabsTrigger>}
+              <TabsTrigger value="content">{t('forms.tabs.content')}</TabsTrigger>
+              {includesSeo && <TabsTrigger value="seo">{t('forms.tabs.seo')}</TabsTrigger>}
             </TabsList>
 
             <TabsContent value="content">

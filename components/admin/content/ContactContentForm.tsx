@@ -122,7 +122,7 @@ export function ContactContentForm() {
               <TabsTrigger value="getInTouch">{t('contactContent.tabs.getInTouch')}</TabsTrigger>
               <TabsTrigger value="formFields">{t('contactContent.tabs.formFields')}</TabsTrigger>
               <TabsTrigger value="booking">{t('contactContent.tabs.booking')}</TabsTrigger>
-              <TabsTrigger value="seo">SEO</TabsTrigger>
+              <TabsTrigger value="seo">{t('forms.tabs.seo')}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="hero" className="space-y-6">
@@ -136,8 +136,8 @@ export function ContactContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('hero.headingEN') ?? ''}
                   valueAR={watch('hero.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.headingEN', v, { shouldDirty: true })}
@@ -154,8 +154,8 @@ export function ContactContentForm() {
 
               <SectionCard title={t('contactContent.heroSubheading')}>
                 <LocaleField
-                  labelEN="Subheading (EN)"
-                  labelAR="Subheading (AR)"
+                  labelEN={t('forms.subheadingEN')}
+                  labelAR={t('forms.subheadingAR')}
                   valueEN={watch('hero.subheadingEN') ?? ''}
                   valueAR={watch('hero.subheadingAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.subheadingEN', v, { shouldDirty: true })}
@@ -178,8 +178,8 @@ export function ContactContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Section heading (EN)"
-                  labelAR="Section heading (AR)"
+                  labelEN={t('forms.sectionHeading') + ' (EN)'}
+                  labelAR={t('forms.sectionHeading') + ' (AR)'}
                   valueEN={watch('getInTouch.headingEN') ?? ''}
                   valueAR={watch('getInTouch.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('getInTouch.headingEN', v, { shouldDirty: true })}
@@ -189,15 +189,15 @@ export function ContactContentForm() {
               </SectionCard>
 
               <SectionCard title={t('contactContent.contactDetails')}>
-                <FormField label="Email" error={errors.getInTouch?.email?.message}>
+                <FormField label={t('contactContent.email')} error={errors.getInTouch?.email?.message}>
                   <Input {...register('getInTouch.email')} type="email" />
                 </FormField>
-                <FormField label="Phone" error={errors.getInTouch?.phone?.message}>
+                <FormField label={t('contactContent.phone')} error={errors.getInTouch?.phone?.message}>
                   <Input {...register('getInTouch.phone')} type="tel" />
                 </FormField>
                 <LocaleField
-                  labelEN="Address (EN)"
-                  labelAR="Address (AR)"
+                  labelEN={t('contactContent.addressEN')}
+                  labelAR={t('contactContent.addressAR')}
                   valueEN={watch('getInTouch.addressEN') ?? ''}
                   valueAR={watch('getInTouch.addressAR') ?? ''}
                   onChangeEN={(v) => setValue('getInTouch.addressEN', v, { shouldDirty: true })}
@@ -205,8 +205,8 @@ export function ContactContentForm() {
                   required
                 />
                 <LocaleField
-                  labelEN="Working hours (EN)"
-                  labelAR="Working hours (AR)"
+                  labelEN={t('contactContent.workingHoursEN')}
+                  labelAR={t('contactContent.workingHoursAR')}
                   valueEN={watch('getInTouch.workingHoursEN') ?? ''}
                   valueAR={watch('getInTouch.workingHoursAR') ?? ''}
                   onChangeEN={(v) => setValue('getInTouch.workingHoursEN', v, { shouldDirty: true })}
@@ -229,8 +229,8 @@ export function ContactContentForm() {
                   <Input {...register('getInTouch.mapDirectUrl')} placeholder="https://maps.google.com/?q=..." />
                 </FormField>
                 <LocaleField
-                  labelEN="Open in Maps label (EN)"
-                  labelAR="Open in Maps label (AR)"
+                  labelEN={t('contactContent.mapLabelEN')}
+                  labelAR={t('contactContent.mapLabelAR')}
                   valueEN={watch('getInTouch.mapLabelEN') ?? ''}
                   valueAR={watch('getInTouch.mapLabelAR') ?? ''}
                   onChangeEN={(v) => setValue('getInTouch.mapLabelEN', v, { shouldDirty: true })}
@@ -244,7 +244,7 @@ export function ContactContentForm() {
                   {socials.map((social, index) => (
                     <div key={index} className="flex gap-2 items-start">
                       <div className="w-36 shrink-0">
-                        <Label className="sr-only">Platform</Label>
+                        <Label className="sr-only">{t('forms.platform')}</Label>
                         <Select
                           value={social.platform}
                           onValueChange={(v) =>
@@ -259,7 +259,7 @@ export function ContactContentForm() {
                           <SelectContent>
                             {PLATFORMS.map((p) => (
                               <SelectItem key={p} value={p}>
-                                {p}
+                                {t(`contactContent.platforms.${p}`)}
                               </SelectItem>
                             ))}
                           </SelectContent>
@@ -276,7 +276,7 @@ export function ContactContentForm() {
                         variant="outline"
                         size="icon"
                         onClick={() => removeSocial(index)}
-                        aria-label="Remove social link"
+                        aria-label={t('forms.removeSocialLink')}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -293,8 +293,8 @@ export function ContactContentForm() {
             <TabsContent value="formFields" className="space-y-6">
               <SectionCard title={t('contactContent.formLabels')}>
                 <LocaleField
-                  labelEN="Name label (EN)"
-                  labelAR="Name label (AR)"
+                  labelEN={t('contactContent.formNameEN')}
+                  labelAR={t('contactContent.formNameAR')}
                   valueEN={watch('formFields.nameEN') ?? ''}
                   valueAR={watch('formFields.nameAR') ?? ''}
                   onChangeEN={(v) => setValue('formFields.nameEN', v, { shouldDirty: true })}
@@ -302,8 +302,8 @@ export function ContactContentForm() {
                   required
                 />
                 <LocaleField
-                  labelEN="Email label (EN)"
-                  labelAR="Email label (AR)"
+                  labelEN={t('contactContent.formEmailEN')}
+                  labelAR={t('contactContent.formEmailAR')}
                   valueEN={watch('formFields.emailEN') ?? ''}
                   valueAR={watch('formFields.emailAR') ?? ''}
                   onChangeEN={(v) => setValue('formFields.emailEN', v, { shouldDirty: true })}
@@ -311,8 +311,8 @@ export function ContactContentForm() {
                   required
                 />
                 <LocaleField
-                  labelEN="Package / service label (EN)"
-                  labelAR="Package / service label (AR)"
+                  labelEN={t('contactContent.formServiceEN')}
+                  labelAR={t('contactContent.formServiceAR')}
                   valueEN={watch('formFields.serviceEN') ?? ''}
                   valueAR={watch('formFields.serviceAR') ?? ''}
                   onChangeEN={(v) => setValue('formFields.serviceEN', v, { shouldDirty: true })}
@@ -320,8 +320,8 @@ export function ContactContentForm() {
                   required
                 />
                 <LocaleField
-                  labelEN="Message label (EN)"
-                  labelAR="Message label (AR)"
+                  labelEN={t('contactContent.formMessageEN')}
+                  labelAR={t('contactContent.formMessageAR')}
                   valueEN={watch('formFields.messageEN') ?? ''}
                   valueAR={watch('formFields.messageAR') ?? ''}
                   onChangeEN={(v) => setValue('formFields.messageEN', v, { shouldDirty: true })}
@@ -329,8 +329,8 @@ export function ContactContentForm() {
                   required
                 />
                 <LocaleField
-                  labelEN="Submit button (EN)"
-                  labelAR="Submit button (AR)"
+                  labelEN={t('contactContent.formSubmitEN')}
+                  labelAR={t('contactContent.formSubmitAR')}
                   valueEN={watch('formFields.submitEN') ?? ''}
                   valueAR={watch('formFields.submitAR') ?? ''}
                   onChangeEN={(v) => setValue('formFields.submitEN', v, { shouldDirty: true })}
@@ -348,25 +348,25 @@ export function ContactContentForm() {
                 >
                   <Input
                     {...register('bookingUrl')}
-                    placeholder="https://calendly.com/your-link"
+                    placeholder={t('contactContent.bookingUrlPlaceholder')}
                   />
                 </FormField>
               </SectionCard>
             </TabsContent>
 
             <TabsContent value="seo" className="space-y-6">
-              <SectionCard title="SEO">
+              <SectionCard title={t('forms.tabs.seo')}>
                 <LocaleField
-                  labelEN="Meta title (EN)"
-                  labelAR="Meta title (AR)"
+                  labelEN={t('content.metaTitleEN')}
+                  labelAR={t('content.metaTitleAR')}
                   valueEN={watch('seo.metaTitleEN') ?? ''}
                   valueAR={watch('seo.metaTitleAR') ?? ''}
                   onChangeEN={(v) => setValue('seo.metaTitleEN', v, { shouldDirty: true })}
                   onChangeAR={(v) => setValue('seo.metaTitleAR', v, { shouldDirty: true })}
                 />
                 <LocaleField
-                  labelEN="Meta description (EN)"
-                  labelAR="Meta description (AR)"
+                  labelEN={t('content.metaDescEN')}
+                  labelAR={t('content.metaDescAR')}
                   valueEN={watch('seo.metaDescEN') ?? ''}
                   valueAR={watch('seo.metaDescAR') ?? ''}
                   onChangeEN={(v) => setValue('seo.metaDescEN', v, { shouldDirty: true })}
@@ -374,11 +374,12 @@ export function ContactContentForm() {
                   multiline
                   rows={2}
                 />
-                <ImageField
-                  label="OG Image"
-                  value={watch('seo.ogImageUrl') ?? ''}
-                  onChange={(v) => setValue('seo.ogImageUrl', v, { shouldDirty: true })}
-                />
+                <FormField label={t('content.ogImage')}>
+                  <ImageField
+                    value={watch('seo.ogImageUrl') ?? ''}
+                    onChange={(v) => setValue('seo.ogImageUrl', v, { shouldDirty: true })}
+                  />
+                </FormField>
               </SectionCard>
             </TabsContent>
           </Tabs>

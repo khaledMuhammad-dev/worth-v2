@@ -1,4 +1,5 @@
 'use client'
+import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/input'
 import { Clock } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -11,6 +12,7 @@ interface DateTimeFieldProps {
 }
 
 export function DateTimeField({ value, onChange, error, className }: DateTimeFieldProps) {
+  const { t } = useTranslation('admin')
   return (
     <div className={cn('space-y-1.5', className)}>
       <div className="relative">
@@ -24,7 +26,7 @@ export function DateTimeField({ value, onChange, error, className }: DateTimeFie
       </div>
       <p className="text-xs text-muted-foreground dark:text-sop-muted flex items-center gap-1">
         <Clock className="h-3 w-3" />
-        Cairo time (GMT+3)
+        {t('forms.cairoTimeHint')}
       </p>
       {error && <p className="text-xs text-red-500">{error}</p>}
     </div>

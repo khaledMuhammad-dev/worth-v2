@@ -2,6 +2,7 @@
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
+import { useTranslation } from 'react-i18next'
 import { TranslationBadge } from '@/components/admin/content/TranslationBadge'
 import { cn } from '@/lib/utils'
 
@@ -27,6 +28,7 @@ export function LocaleField({
   onChangeEN, onChangeAR, errorEN, errorAR,
   multiline, rows = 3, maxLength, placeholder, required, className,
 }: LocaleFieldProps) {
+  const { t } = useTranslation('admin')
   const Input_ = multiline ? Textarea : Input
 
   return (
@@ -34,7 +36,7 @@ export function LocaleField({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-muted-foreground dark:text-sop-muted uppercase tracking-wide">
-            {required ? '* ' : ''}Fields
+            {required ? '* ' : ''}{t('forms.localeFields')}
           </span>
         </div>
         <TranslationBadge enValue={valueEN} arValue={valueAR} />

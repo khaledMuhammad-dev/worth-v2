@@ -1,7 +1,10 @@
 'use client'
+import { useTranslation } from 'react-i18next'
 import { ContentForm } from '@/components/admin/content/ContentForm'
 
 export default function AboutContentPage() {
+  const { t } = useTranslation('admin')
+
   return (
     <ContentForm
       page="about"
@@ -9,15 +12,35 @@ export default function AboutContentPage() {
       fields={[
         {
           nameEN: 'heroTitleEN', nameAR: 'heroTitleAR',
-          labelEN: 'Hero Title (EN)', labelAR: 'Hero Title (AR)',
+          labelEN: t('aboutContent.heroTitleEN'), labelAR: t('aboutContent.heroTitleAR'),
           type: 'input',
           accentWord: { nameEN: 'heroAccentWordEN', nameAR: 'heroAccentWordAR' },
         },
-        { nameEN: 'heroSubtitleEN', nameAR: 'heroSubtitleAR', labelEN: 'Hero Subtitle (EN)', labelAR: 'Hero Subtitle (AR)', type: 'textarea', rows: 2 },
-        { nameEN: 'whoWeAreTitleEN', nameAR: 'whoWeAreTitleAR', labelEN: 'Who We Are Title (EN)', labelAR: 'Who We Are Title (AR)', type: 'input' },
-        { nameEN: 'whoWeAreTextEN', nameAR: 'whoWeAreTextAR', labelEN: 'Who We Are Text (EN)', labelAR: 'Who We Are Text (AR)', type: 'textarea', rows: 4 },
-        { nameEN: 'philosophyTitleEN', nameAR: 'philosophyTitleAR', labelEN: 'Philosophy Title (EN)', labelAR: 'Philosophy Title (AR)', type: 'input' },
-        { nameEN: 'philosophyTextEN', nameAR: 'philosophyTextAR', labelEN: 'Philosophy Text (EN)', labelAR: 'Philosophy Text (AR)', type: 'textarea', rows: 3 },
+        {
+          nameEN: 'heroSubtitleEN', nameAR: 'heroSubtitleAR',
+          labelEN: t('aboutContent.heroSubtitleEN'), labelAR: t('aboutContent.heroSubtitleAR'),
+          type: 'textarea', rows: 2,
+        },
+        {
+          nameEN: 'whoWeAreTitleEN', nameAR: 'whoWeAreTitleAR',
+          labelEN: t('aboutContent.whoWeAreTitleEN'), labelAR: t('aboutContent.whoWeAreTitleAR'),
+          type: 'input',
+        },
+        {
+          nameEN: 'whoWeAreTextEN', nameAR: 'whoWeAreTextAR',
+          labelEN: t('aboutContent.whoWeAreTextEN'), labelAR: t('aboutContent.whoWeAreTextAR'),
+          type: 'textarea', rows: 4,
+        },
+        {
+          nameEN: 'philosophyTitleEN', nameAR: 'philosophyTitleAR',
+          labelEN: t('aboutContent.philosophyTitleEN'), labelAR: t('aboutContent.philosophyTitleAR'),
+          type: 'input',
+        },
+        {
+          nameEN: 'philosophyTextEN', nameAR: 'philosophyTextAR',
+          labelEN: t('aboutContent.philosophyTextEN'), labelAR: t('aboutContent.philosophyTextAR'),
+          type: 'textarea', rows: 3,
+        },
       ]}
     />
   )

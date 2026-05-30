@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { ImageIcon, X } from 'lucide-react'
@@ -14,6 +15,7 @@ interface ImageFieldProps {
 }
 
 export function ImageField({ value, onChange, label, error, className }: ImageFieldProps) {
+  const { t } = useTranslation('admin')
   const [preview, setPreview] = useState(value)
 
   function handleChange(v: string) {
@@ -42,7 +44,7 @@ export function ImageField({ value, onChange, label, error, className }: ImageFi
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={preview}
-            alt="Preview"
+            alt={t('forms.imagePreviewAlt')}
             className="w-full h-full object-cover"
             onError={() => setPreview('')}
           />
@@ -53,7 +55,7 @@ export function ImageField({ value, onChange, label, error, className }: ImageFi
         <div className="flex items-center justify-center rounded-lg border-2 border-dashed dark:border-sop-border h-24 text-muted-foreground dark:text-sop-muted">
           <div className="flex flex-col items-center gap-1">
             <ImageIcon className="h-6 w-6" />
-            <p className="text-xs">Enter URL to preview</p>
+            <p className="text-xs">{t('forms.enterUrlToPreview')}</p>
           </div>
         </div>
       )}

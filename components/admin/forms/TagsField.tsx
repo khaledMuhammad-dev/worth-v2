@@ -1,5 +1,6 @@
 'use client'
 import { useState, KeyboardEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/input'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -13,6 +14,7 @@ interface TagsFieldProps {
 }
 
 export function TagsField({ value, onChange, error, className, placeholder }: TagsFieldProps) {
+  const { t } = useTranslation('admin')
   const [input, setInput] = useState('')
 
   function addTag(tag: string) {
@@ -59,11 +61,11 @@ export function TagsField({ value, onChange, error, className, placeholder }: Ta
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           onBlur={() => input && addTag(input)}
-          placeholder={value.length === 0 ? (placeholder ?? 'Add tags...') : undefined}
+          placeholder={value.length === 0 ? (placeholder ?? t('forms.tagsPlaceholder')) : undefined}
           className="border-0 p-0 h-6 flex-1 min-w-[120px] focus-visible:ring-0 focus-visible:ring-offset-0 text-xs bg-transparent"
         />
       </div>
-      <p className="text-xs text-muted-foreground dark:text-sop-muted">Press Enter or comma to add</p>
+      <p className="text-xs text-muted-foreground dark:text-sop-muted">{t('forms.tagsHint')}</p>
       {error && <p className="text-xs text-red-500">{error}</p>}
     </div>
   )

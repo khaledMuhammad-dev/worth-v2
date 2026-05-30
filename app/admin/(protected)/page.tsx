@@ -43,28 +43,28 @@ export default function DashboardPage() {
         <StatsCard
           title={t('dashboard.totalPosts')}
           value={posts.length}
-          subtitle={`${publishedCount} published · ${draftCount} drafts · ${scheduledCount} scheduled`}
+          subtitle={t('dashboard.postsStats', { published: publishedCount, drafts: draftCount, scheduled: scheduledCount })}
           icon={FileText}
           isLoading={blogLoading}
         />
         <StatsCard
           title={t('dashboard.totalUsers')}
           value={users.length}
-          subtitle={`${activeUsers} active`}
+          subtitle={t('dashboard.usersActive', { count: activeUsers })}
           icon={Users}
           isLoading={usersLoading}
         />
         <StatsCard
           title={t('dashboard.activeAnnouncements')}
           value={activeAnn}
-          subtitle={`${announcements.length} total`}
+          subtitle={t('dashboard.announcementsTotal', { count: announcements.length })}
           icon={Megaphone}
           isLoading={annLoading}
         />
         <StatsCard
-          title="Content Pages"
+          title={t('dashboard.contentPages')}
           value={6}
-          subtitle="Home, About, Services, Pricing, Work, Contact"
+          subtitle={t('dashboard.contentPagesList')}
           icon={Globe}
           isLoading={false}
         />

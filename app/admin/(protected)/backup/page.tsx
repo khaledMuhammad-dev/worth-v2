@@ -22,7 +22,7 @@ export default function BackupPage() {
         <PageHeader title={t('backup.title')} />
         <EmptyState
           title={t('backup.superAdminOnly')}
-          description="Only super administrators can access backup functionality."
+          description={t('backup.accessDeniedDesc')}
         />
       </div>
     )
@@ -41,7 +41,7 @@ export default function BackupPage() {
           <Input
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            placeholder="CONFIRM"
+            placeholder={t('settings.confirmPlaceholder')}
             className="max-w-xs font-mono"
           />
           <Button

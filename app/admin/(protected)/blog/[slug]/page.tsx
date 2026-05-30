@@ -168,7 +168,7 @@ export default function BlogEditorPage() {
                 <Textarea {...register('excerptAR')} dir="rtl" rows={2} maxLength={160} className="font-arabic" />
               </FormField>
 
-              <FormField label="Cover Image">
+              <FormField label={t('blog.coverImage')}>
                 <Controller
                   name="coverUrl"
                   control={control}
@@ -290,16 +290,16 @@ export default function BlogEditorPage() {
           {/* RIGHT PANEL — Editor */}
           <div className="flex-1 min-w-0">
             <Card className="p-4 dark:bg-sop-surface dark:border-sop-border min-h-[600px]">
-              <Label className="mb-2 block">Content</Label>
+              <Label className="mb-2 block">{t('blog.contentLabel')}</Label>
               <Textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                placeholder="Write your post content here (Markdown supported)..."
+                placeholder={t('blog.contentPlaceholder')}
                 className="min-h-[500px] font-mono text-sm resize-y"
                 dir="ltr"
               />
               <p className="text-xs text-muted-foreground dark:text-sop-muted mt-2">
-                Markdown supported
+                {t('blog.markdownHint')}
               </p>
             </Card>
           </div>

@@ -1,12 +1,19 @@
 'use client'
 
+import { useEffect, useMemo, useState } from 'react'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AvatarWithFallback } from '@/components/admin/shared/AvatarWithFallback'
 import { useActiveUsersQuery } from '@/hooks/queries/useActiveUsersQuery'
+import { useCurrentUser } from '@/stores/auth.store'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
-import type { PresenceStatus } from '@/lib/presence'
+import {
+  computePresenceStatus,
+  PRESENCE_STATUS_TICK_MS,
+  type PresenceStatus,
+  type PresenceUser,
+} from '@/lib/presence'
 
 const STATUS_STYLES: Record<PresenceStatus, string> = {
   active: 'bg-emerald-500',
@@ -15,7 +22,36 @@ const STATUS_STYLES: Record<PresenceStatus, string> = {
 
 export function ActiveUsersPanel() {
   const { t } = useTranslation('admin')
+  const currentUser = useCurrentUser()
   const { data: users = [], isLoading } = useActiveUsersQuery()
+  const [now, setNow] = useState(() => Date.now())
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), PRESENCE_STATUS_TICK_MS)
+    return () => clearInterval(id)
+  }, [])
+
+  const visibleUsers = useMemo(() => {
+    return users
+      .filter(u => u.uid !== currentUser?.uid)
+      .map((user): PresenceUser | null => {
+        const status = computePresenceStatus(
+          user.lastInteractionAt,
+          user.lastSeenAt,
+          now
+        )
+        if (!status) return null
+        return { ...user, status }
+      })
+      .filter((u): u is PresenceUser => u !== null)
+      .sort((a, b) => {
+        if (a.status !== b.status) return a.status === 'active' ? -1 : 1
+        return (
+          new Date(b.lastInteractionAt).getTime() -
+          new Date(a.lastInteractionAt).getTime()
+        )
+      })
+  }, [users, currentUser?.uid, now])
 
   return (
     <Card className="p-5 dark:bg-sop-surface dark:border-sop-border">
@@ -39,13 +75,13 @@ export function ActiveUsersPanel() {
             <Skeleton key={i} className="h-14 w-36 rounded-lg" />
           ))}
         </div>
-      ) : users.length === 0 ? (
+      ) : visibleUsers.length === 0 ? (
         <p className="text-sm text-muted-foreground dark:text-sop-muted text-center py-4">
           {t('dashboard.noActiveUsers')}
         </p>
       ) : (
         <div className="flex flex-wrap gap-3">
-          {users.map(user => (
+          {visibleUsers.map(user => (
             <div
               key={user.uid}
               className="flex items-center gap-2.5 rounded-lg border border-border dark:border-sop-border px-3 py-2 min-w-[140px]"
@@ -59,7 +95,7 @@ export function ActiveUsersPanel() {
                 />
                 <span
                   className={cn(
-                    'absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-background dark:ring-sop-surface',
+                    'absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-background dark:ring-sop-surface transition-colors duration-300',
                     STATUS_STYLES[user.status]
                   )}
                   title={user.status === 'active' ? t('dashboard.statusActive') : t('dashboard.statusIdle')}

@@ -1,4 +1,6 @@
 export const PRESENCE_HEARTBEAT_MS = 60_000
+export const PRESENCE_POLL_MS = 15_000
+export const PRESENCE_STATUS_TICK_MS = 10_000
 export const PRESENCE_IDLE_MS = 10 * 60_000
 export const PRESENCE_OFFLINE_MS = 2 * 60_000
 export const PRESENCE_ACTIVITY_THROTTLE_MS = 5_000

@@ -44,7 +44,7 @@ export default function MediaPage() {
     })
     if (res.ok) {
       qc.invalidateQueries({ queryKey: queryKeys.media.all })
-      toast.success('Media added')
+      toast.success(t('media.added'))
       setAddOpen(false)
       setNewUrl('')
       setNewLabel('')
@@ -56,7 +56,7 @@ export default function MediaPage() {
     const res = await authFetch(`/api/admin/media/${deleteId}`, { method: 'DELETE' })
     if (res.ok) {
       qc.invalidateQueries({ queryKey: queryKeys.media.all })
-      toast.success('Media deleted')
+      toast.success(t('media.deleted'))
     } else {
       toast.error(t('media.cannotDelete'))
     }
@@ -158,14 +158,14 @@ export default function MediaPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('media.addUrl')}</DialogTitle>
-            <DialogDescription>Add a URL to the media library for reuse across the admin panel</DialogDescription>
+            <DialogDescription>{t('media.addDialogDescription')}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <FormField label={t('media.url')} required>
               <Input value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder="https://..." />
             </FormField>
             <FormField label={t('media.label')} required>
-              <Input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="My image" />
+              <Input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder={t('media.labelPlaceholder')} />
             </FormField>
             <FormField label={t('media.type')}>
               <Select value={newType} onValueChange={(v) => setNewType(v as 'image' | 'video')}>

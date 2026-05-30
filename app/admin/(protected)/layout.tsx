@@ -12,7 +12,7 @@ import { PushPermissionPrompt } from '@/components/admin/notifications/PushPermi
 import { FirebaseAuthSync } from '@/components/admin/auth/FirebaseAuthSync'
 import { PresenceTracker } from '@/components/admin/presence/PresenceTracker'
 import { Toaster } from '@/components/ui/sonner'
-import { AdminI18nProvider } from '@/providers/AdminI18nProvider'
+import { AdminLanguageProvider } from '@/components/admin/layout/AdminLanguageProvider'
 import type { AdminUser } from '@/lib/rbac/types'
 import type { RoleDefinition } from '@/lib/rbac/types'
 
@@ -42,7 +42,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
     <QueryProvider>
       <AuthProvider user={user}>
         <PermissionsProvider rolePermissions={rolePermissions}>
-          <AdminI18nProvider language="en">
+          <AdminLanguageProvider>
             <AdminShell>
               <ErrorBoundary FallbackComponent={AdminErrorFallback}>
                 {children}
@@ -52,7 +52,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
             <FirebaseAuthSync />
             <PresenceTracker />
             <Toaster richColors position="bottom-right" />
-          </AdminI18nProvider>
+          </AdminLanguageProvider>
         </PermissionsProvider>
       </AuthProvider>
     </QueryProvider>

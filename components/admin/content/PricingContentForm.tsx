@@ -265,16 +265,16 @@ export function PricingContentForm() {
         <form onSubmit={handleSubmit(onSubmit)}>
           <Tabs defaultValue="hero">
             <TabsList className="mb-4 flex-wrap h-auto">
-              <TabsTrigger value="hero">Hero</TabsTrigger>
-              <TabsTrigger value="packages">Packages</TabsTrigger>
-              <TabsTrigger value="currencies">Currencies</TabsTrigger>
-              <TabsTrigger value="faq">FAQ</TabsTrigger>
-              <TabsTrigger value="settings">Settings</TabsTrigger>
+              <TabsTrigger value="hero">{t('pricingContent.tabs.hero')}</TabsTrigger>
+              <TabsTrigger value="packages">{t('pricingContent.tabs.packages')}</TabsTrigger>
+              <TabsTrigger value="currencies">{t('pricingContent.tabs.currencies')}</TabsTrigger>
+              <TabsTrigger value="faq">{t('pricingContent.tabs.faq')}</TabsTrigger>
+              <TabsTrigger value="settings">{t('pricingContent.tabs.settings')}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="hero" className="space-y-6">
               <SectionCard
-                title="Heading"
+                title={t('forms.heading')}
                 badge={
                   <TranslationBadge
                     enValue={watch('hero.headingEN')}
@@ -283,8 +283,8 @@ export function PricingContentForm() {
                 }
               >
                 <LocaleField
-                  labelEN="Heading (EN)"
-                  labelAR="Heading (AR)"
+                  labelEN={t('forms.headingEN')}
+                  labelAR={t('forms.headingAR')}
                   valueEN={watch('hero.headingEN') ?? ''}
                   valueAR={watch('hero.headingAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.headingEN', v, { shouldDirty: true })}
@@ -299,10 +299,10 @@ export function PricingContentForm() {
                 />
               </SectionCard>
 
-              <SectionCard title="Subheading">
+              <SectionCard title={t('forms.subheading')}>
                 <LocaleField
-                  labelEN="Subheading (EN)"
-                  labelAR="Subheading (AR)"
+                  labelEN={t('forms.subheadingEN')}
+                  labelAR={t('forms.subheadingAR')}
                   valueEN={watch('hero.subheadingEN') ?? ''}
                   valueAR={watch('hero.subheadingAR') ?? ''}
                   onChangeEN={(v) => setValue('hero.subheadingEN', v, { shouldDirty: true })}
@@ -317,7 +317,7 @@ export function PricingContentForm() {
               <div className="flex justify-end">
                 <Button type="button" variant="outline" size="sm" onClick={addPackage}>
                   <Plus className="h-4 w-4 me-2" />
-                  Add package
+                  {t('pricingContent.addPackage')}
                 </Button>
               </div>
 
@@ -345,7 +345,7 @@ export function PricingContentForm() {
                           type="button"
                           variant="ghost"
                           size="icon"
-                          title="Featured"
+                          title={t('pricingContent.featured')}
                           onClick={() => setFeaturedPackage(index, !pkg.featured)}
                         >
                           <Star
@@ -377,14 +377,14 @@ export function PricingContentForm() {
                     </div>
                     <div className="mt-3 flex items-center justify-between text-xs">
                       <Label className="flex items-center gap-2 dark:text-sop-muted">
-                        Active
+                        {t('pricingContent.active')}
                         <Switch
                           checked={pkg.isActive}
                           onCheckedChange={(v) => updatePackageField(index, 'isActive', v)}
                         />
                       </Label>
                       {pkg.featured && (
-                        <span className="text-primary font-medium">Featured</span>
+                        <span className="text-primary font-medium">{t('pricingContent.featured')}</span>
                       )}
                     </div>
                   </Card>
@@ -417,7 +417,7 @@ export function PricingContentForm() {
                         <Trash2 className="h-4 w-4 text-red-500" />
                       </Button>
                     </div>
-                    <FormField label="Symbol">
+                    <FormField label={t('pricingContent.symbol')}>
                       <Input
                         value={entry.symbol}
                         onChange={(e) =>
@@ -429,7 +429,7 @@ export function PricingContentForm() {
                         }
                       />
                     </FormField>
-                    <FormField label="Rate (× base price)">
+                    <FormField label={t('pricingContent.rate')}>
                       <Input
                         type="number"
                         step="any"
@@ -445,14 +445,14 @@ export function PricingContentForm() {
                       />
                     </FormField>
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs dark:text-sop-muted">Default</Label>
+                      <Label className="text-xs dark:text-sop-muted">{t('pricingContent.default')}</Label>
                       <Switch
                         checked={entry.isDefault}
                         onCheckedChange={() => setDefaultCurrency(code)}
                       />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs dark:text-sop-muted">Active</Label>
+                      <Label className="text-xs dark:text-sop-muted">{t('pricingContent.active')}</Label>
                       <Switch
                         checked={entry.isActive}
                         onCheckedChange={(v) =>
@@ -466,13 +466,13 @@ export function PricingContentForm() {
 
               <div className="flex gap-2 max-w-xs">
                 <Input
-                  placeholder="Code (e.g. AED)"
+                  placeholder={t('pricingContent.currencyCodePlaceholder')}
                   value={newCurrencyCode}
                   onChange={(e) => setNewCurrencyCode(e.target.value.toUpperCase())}
                   maxLength={5}
                 />
                 <Button type="button" variant="outline" onClick={addCurrency}>
-                  Add
+                  {t('pricingContent.add')}
                 </Button>
               </div>
             </TabsContent>
@@ -481,12 +481,12 @@ export function PricingContentForm() {
               <div className="flex justify-end">
                 <Button type="button" variant="outline" size="sm" onClick={addFaqItem}>
                   <Plus className="h-4 w-4 me-2" />
-                  Add FAQ
+                  {t('pricingContent.addFaq')}
                 </Button>
               </div>
 
               {faq.map((item, index) => (
-                <SectionCard key={item.id} title={`FAQ ${index + 1}`}>
+                <SectionCard key={item.id} title={t('pricingContent.faqItem', { index: index + 1 })}>
                   <div className="flex justify-end -mt-2">
                     <Button
                       type="button"
@@ -495,12 +495,12 @@ export function PricingContentForm() {
                       onClick={() => removeFaqItem(index)}
                     >
                       <Trash2 className="h-4 w-4 text-red-500 me-1" />
-                      Remove
+                      {t('pricingContent.remove')}
                     </Button>
                   </div>
                   <LocaleField
-                    labelEN="Question (EN)"
-                    labelAR="Question (AR)"
+                    labelEN={t('pricingContent.questionEN')}
+                    labelAR={t('pricingContent.questionAR')}
                     valueEN={item.questionEN}
                     valueAR={item.questionAR}
                     onChangeEN={(v) => {
@@ -516,8 +516,8 @@ export function PricingContentForm() {
                     required
                   />
                   <LocaleField
-                    labelEN="Answer (EN)"
-                    labelAR="Answer (AR)"
+                    labelEN={t('pricingContent.answerEN')}
+                    labelAR={t('pricingContent.answerAR')}
                     valueEN={item.answerEN}
                     valueAR={item.answerAR}
                     onChangeEN={(v) => {
@@ -538,10 +538,10 @@ export function PricingContentForm() {
             </TabsContent>
 
             <TabsContent value="settings" className="space-y-6">
-              <SectionCard title="Note">
+              <SectionCard title={t('pricingContent.note')}>
                 <LocaleField
-                  labelEN="Note (EN)"
-                  labelAR="Note (AR)"
+                  labelEN={t('pricingContent.noteEN')}
+                  labelAR={t('pricingContent.noteAR')}
                   valueEN={watch('note.EN') ?? ''}
                   valueAR={watch('note.AR') ?? ''}
                   onChangeEN={(v) => setValue('note.EN', v, { shouldDirty: true })}
@@ -551,14 +551,14 @@ export function PricingContentForm() {
                 />
               </SectionCard>
 
-              <SectionCard title="Global CTA">
-                <FormField label="Default contact href" error={errors.ctaHref?.message}>
+              <SectionCard title={t('pricingContent.globalCta')}>
+                <FormField label={t('pricingContent.defaultContactHref')} error={errors.ctaHref?.message}>
                   <Input {...register('ctaHref')} placeholder="/contact" />
                 </FormField>
               </SectionCard>
 
               <Card className="p-6 dark:bg-sop-surface dark:border-sop-border space-y-4">
-                <h3 className="text-sm font-semibold dark:text-sop-foreground">SEO</h3>
+                <h3 className="text-sm font-semibold dark:text-sop-foreground">{t('forms.tabs.seo')}</h3>
                 <LocaleField
                   labelEN={t('content.metaTitleEN')}
                   labelAR={t('content.metaTitleAR')}
@@ -611,15 +611,15 @@ export function PricingContentForm() {
         >
           <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
             <SheetHeader>
-              <SheetTitle>Edit package</SheetTitle>
+              <SheetTitle>{t('pricingContent.editPackage')}</SheetTitle>
               <p className="text-sm text-muted-foreground dark:text-sop-muted">
-                Configure package details and features
+                {t('pricingContent.editPackageDesc')}
               </p>
             </SheetHeader>
 
             {editingPkg != null && editingPackageIndex != null && (
               <div className="mt-6 space-y-4">
-                <FormField label="Package ID">
+                <FormField label={t('pricingContent.packageId')}>
                   <Input
                     value={editingPkg.id}
                     onChange={(e) =>
@@ -629,8 +629,8 @@ export function PricingContentForm() {
                 </FormField>
 
                 <LocaleField
-                  labelEN="Name (EN)"
-                  labelAR="Name (AR)"
+                  labelEN={t('pricingContent.nameEN')}
+                  labelAR={t('pricingContent.nameAR')}
                   valueEN={editingPkg.nameEN}
                   valueAR={editingPkg.nameAR}
                   onChangeEN={(v) => updatePackageField(editingPackageIndex, 'nameEN', v)}
@@ -639,8 +639,8 @@ export function PricingContentForm() {
                 />
 
                 <LocaleField
-                  labelEN="Badge (EN)"
-                  labelAR="Badge (AR)"
+                  labelEN={t('pricingContent.badgeEN')}
+                  labelAR={t('pricingContent.badgeAR')}
                   valueEN={editingPkg.badgeEN ?? ''}
                   valueAR={editingPkg.badgeAR ?? ''}
                   onChangeEN={(v) => updatePackageField(editingPackageIndex, 'badgeEN', v)}
@@ -648,8 +648,8 @@ export function PricingContentForm() {
                 />
 
                 <LocaleField
-                  labelEN="Description (EN)"
-                  labelAR="Description (AR)"
+                  labelEN={t('pricingContent.descriptionEN')}
+                  labelAR={t('pricingContent.descriptionAR')}
                   valueEN={editingPkg.descriptionEN}
                   valueAR={editingPkg.descriptionAR}
                   onChangeEN={(v) =>
@@ -662,7 +662,7 @@ export function PricingContentForm() {
                   required
                 />
 
-                <FormField label="Base price (EGP)">
+                <FormField label={t('pricingContent.basePrice')}>
                   <Input
                     type="number"
                     min={1}
@@ -678,8 +678,8 @@ export function PricingContentForm() {
                 </FormField>
 
                 <LocaleField
-                  labelEN="Billing label (EN)"
-                  labelAR="Billing label (AR)"
+                  labelEN={t('pricingContent.billingLabelEN')}
+                  labelAR={t('pricingContent.billingLabelAR')}
                   valueEN={editingPkg.billingEN}
                   valueAR={editingPkg.billingAR}
                   onChangeEN={(v) => updatePackageField(editingPackageIndex, 'billingEN', v)}
@@ -687,15 +687,15 @@ export function PricingContentForm() {
                 />
 
                 <LocaleField
-                  labelEN="Delivery (EN)"
-                  labelAR="Delivery (AR)"
+                  labelEN={t('pricingContent.deliveryEN')}
+                  labelAR={t('pricingContent.deliveryAR')}
                   valueEN={editingPkg.deliveryEN ?? ''}
                   valueAR={editingPkg.deliveryAR ?? ''}
                   onChangeEN={(v) => updatePackageField(editingPackageIndex, 'deliveryEN', v)}
                   onChangeAR={(v) => updatePackageField(editingPackageIndex, 'deliveryAR', v)}
                 />
 
-                <FormField label="Sort order">
+                <FormField label={t('pricingContent.sortOrder')}>
                   <Input
                     type="number"
                     value={editingPkg.order}
@@ -709,27 +709,27 @@ export function PricingContentForm() {
                   />
                 </FormField>
 
-                <FormField label="Features (EN)">
+                <FormField label={t('pricingContent.featuresEN')}>
                   <TagsField
                     value={editingPkg.featuresEN}
                     onChange={(v) =>
                       updatePackageField(editingPackageIndex, 'featuresEN', v)
                     }
-                    placeholder="Add feature..."
+                    placeholder={t('pricingContent.addFeatureEN')}
                   />
                 </FormField>
 
-                <FormField label="Features (AR)">
+                <FormField label={t('pricingContent.featuresAR')}>
                   <TagsField
                     value={editingPkg.featuresAR}
                     onChange={(v) =>
                       updatePackageField(editingPackageIndex, 'featuresAR', v)
                     }
-                    placeholder="أضف ميزة..."
+                    placeholder={t('pricingContent.addFeatureAR')}
                   />
                 </FormField>
 
-                <FormField label="Excluded (EN) — strikethrough">
+                <FormField label={t('pricingContent.excludedEN')}>
                   <TagsField
                     value={editingPkg.excludedEN}
                     onChange={(v) =>
@@ -738,7 +738,7 @@ export function PricingContentForm() {
                   />
                 </FormField>
 
-                <FormField label="Excluded (AR)">
+                <FormField label={t('pricingContent.excludedAR')}>
                   <TagsField
                     value={editingPkg.excludedAR}
                     onChange={(v) =>
@@ -748,15 +748,15 @@ export function PricingContentForm() {
                 </FormField>
 
                 <LocaleField
-                  labelEN="CTA label (EN)"
-                  labelAR="CTA label (AR)"
+                  labelEN={t('pricingContent.ctaLabelEN')}
+                  labelAR={t('pricingContent.ctaLabelAR')}
                   valueEN={editingPkg.ctaLabelEN}
                   valueAR={editingPkg.ctaLabelAR}
                   onChangeEN={(v) => updatePackageField(editingPackageIndex, 'ctaLabelEN', v)}
                   onChangeAR={(v) => updatePackageField(editingPackageIndex, 'ctaLabelAR', v)}
                 />
 
-                <FormField label="CTA href">
+                <FormField label={t('pricingContent.ctaHref')}>
                   <Input
                     value={editingPkg.ctaHref}
                     onChange={(e) =>
@@ -768,7 +768,7 @@ export function PricingContentForm() {
 
                 <div className="flex justify-end pt-4">
                   <Button type="button" onClick={() => setEditingPackageIndex(null)}>
-                    Done
+                    {t('pricingContent.done')}
                   </Button>
                 </div>
               </div>

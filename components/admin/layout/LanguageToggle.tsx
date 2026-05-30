@@ -1,11 +1,13 @@
 'use client'
 import { useUIStore } from '@/stores/ui.store'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { adminI18n } from '@/providers/AdminI18nProvider'
 import { useEffect } from 'react'
 
 export function AdminLanguageToggle() {
+  const { t } = useTranslation('admin')
   const language = useUIStore((s) => s.language)
   const setLanguage = useUIStore((s) => s.setLanguage)
 
@@ -30,7 +32,7 @@ export function AdminLanguageToggle() {
         </Button>
       </TooltipTrigger>
       <TooltipContent>
-        {language === 'en' ? 'Switch to Arabic' : 'Switch to English'}
+        {language === 'en' ? t('common.arabic') : t('common.english')}
       </TooltipContent>
     </Tooltip>
   )
