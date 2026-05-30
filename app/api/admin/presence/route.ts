@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
       const lastSeenAt = data.lastSeenAt as string
       const status = computePresenceStatus(lastInteractionAt, lastSeenAt)
       if (!status) continue
+      if (doc.id === admin.uid) continue
 
       users.push({
         uid:               doc.id,
