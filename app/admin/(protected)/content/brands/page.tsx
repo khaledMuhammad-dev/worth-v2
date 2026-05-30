@@ -13,12 +13,13 @@ import {
   SortableContext, sortableKeyboardCoordinates, useSortable, rectSortingStrategy, arrayMove,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Plus, Trash2, Pencil, GripVertical, Loader2, Search } from 'lucide-react'
+import { Plus, Trash2, Pencil, GripVertical, Loader2 } from 'lucide-react'
 
 import { PageHeader } from '@/components/admin/shared/PageHeader'
 import { ConfirmDialog } from '@/components/admin/shared/ConfirmDialog'
 import { StatusBadge } from '@/components/admin/shared/StatusBadge'
 import { EmptyState } from '@/components/admin/shared/EmptyState'
+import { DebouncedSearchField } from '@/components/admin/shared/DebouncedSearchField'
 import { FormField } from '@/components/admin/forms/FormField'
 import { ImageField } from '@/components/admin/forms/ImageField'
 import { Button } from '@/components/ui/button'
@@ -283,15 +284,11 @@ export default function BrandsPage() {
         </Button>
       </PageHeader>
 
-      <div className="relative max-w-sm mb-4">
-        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground dark:text-sop-muted" />
-        <Input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={`${t('common.search')}...`}
-          className="ps-9"
-        />
-      </div>
+      <DebouncedSearchField
+        onSearch={setSearch}
+        placeholder={`${t('common.search')}...`}
+        className="max-w-sm mb-4"
+      />
 
       {isLoading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">

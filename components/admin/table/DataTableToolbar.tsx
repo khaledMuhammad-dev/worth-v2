@@ -1,4 +1,5 @@
 'use client'
+import { useState, useEffect } from 'react'
 import { Search, Columns, LayoutGrid } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -9,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import { type Table } from '@tanstack/react-table'
 import { useTableStore } from '@/stores/table.store'
+import { useDebouncedValue, SEARCH_DEBOUNCE_MS } from '@/hooks/useDebouncedValue'
 import { cn } from '@/lib/utils'
 
 type Density = 'compact' | 'comfortable' | 'spacious'
@@ -28,6 +30,17 @@ export function DataTableToolbar<TData>({
   const { t } = useTranslation('admin')
   const { density, setDensity, setColumnVisibility } = useTableStore()
 
+  const [inputValue, setInputValue] = useState(searchValue)
+  const debouncedSearch = useDebouncedValue(inputValue, SEARCH_DEBOUNCE_MS)
+
+  useEffect(() => {
+    setInputValue(searchValue)
+  }, [searchValue])
+
+  useEffect(() => {
+    onSearch(debouncedSearch)
+  }, [debouncedSearch, onSearch])
+
   const currentDensity = density[tableId] ?? 'comfortable'
 
   const DENSITIES: { value: Density; label: string }[] = [
@@ -38,22 +51,19 @@ export function DataTableToolbar<TData>({
 
   return (
     <div className="flex flex-wrap items-center gap-2 mb-3">
-      {/* Search */}
       <div className="relative flex-1 min-w-[200px] max-w-sm">
         <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground dark:text-sop-muted pointer-events-none" />
         <Input
-          value={searchValue}
-          onChange={(e) => onSearch(e.target.value)}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
           placeholder={placeholder ?? t('common.search') + '...'}
           className="ps-9 h-9"
         />
       </div>
 
-      {/* Custom filters slot */}
       {children}
 
       <div className="flex items-center gap-1 ms-auto">
-        {/* Density */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm" className="h-9 gap-1.5">
@@ -76,7 +86,6 @@ export function DataTableToolbar<TData>({
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Column visibility */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm" className="h-9 gap-1.5">

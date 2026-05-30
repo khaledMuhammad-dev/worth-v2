@@ -11,7 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { FormField } from '@/components/admin/forms/FormField'
 import { ConfirmDialog } from '@/components/admin/shared/ConfirmDialog'
 import { EmptyState } from '@/components/admin/shared/EmptyState'
-import { Plus, Copy, Trash2, Check, Search } from 'lucide-react'
+import { DebouncedSearchField } from '@/components/admin/shared/DebouncedSearchField'
+import { Plus, Copy, Trash2, Check } from 'lucide-react'
 import { authFetch } from '@/lib/auth/token'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -78,16 +79,11 @@ export default function MediaPage() {
         </Button>
       </PageHeader>
 
-      {/* Search */}
-      <div className="relative max-w-sm mb-4">
-        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground dark:text-sop-muted" />
-        <Input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={`${t('common.search')}...`}
-          className="ps-9"
-        />
-      </div>
+      <DebouncedSearchField
+        onSearch={setSearch}
+        placeholder={`${t('common.search')}...`}
+        className="max-w-sm mb-4"
+      />
 
       {isLoading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">

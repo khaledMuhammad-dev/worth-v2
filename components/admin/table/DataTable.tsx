@@ -1,5 +1,5 @@
 'use client'
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import {
   useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel,
   getPaginationRowModel, flexRender,
@@ -59,6 +59,12 @@ export function DataTable<TData>({
 
   const searchValue = externalSearch !== undefined ? externalSearch : globalFilter
 
+  useEffect(() => {
+    if (externalSearch !== undefined) {
+      setGlobalFilter(externalSearch)
+    }
+  }, [externalSearch])
+
   const selectionColumn: ColumnDef<TData, unknown> = {
     id: '__select__',
     enableSorting: false,
@@ -112,8 +118,11 @@ export function DataTable<TData>({
   const selectedRows  = table.getSelectedRowModel().rows.map((r) => r.original)
 
   function handleSearch(v: string) {
-    if (onSearchChange) { onSearchChange(v) }
-    else { setGlobalFilter(v) }
+    if (onSearchChange) {
+      onSearchChange(v)
+    } else {
+      setGlobalFilter(v)
+    }
   }
 
   function clearSelection() {
