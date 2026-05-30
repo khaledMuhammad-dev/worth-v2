@@ -1,0 +1,286 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "work": "Work",
+    "insights": "Insights",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "getStarted": "Get Started"
+  },
+  "cta": {
+    "getStarted": "Get Started",
+    "seeOurWork": "See Our Work",
+    "contactUs": "Contact Us",
+    "readMore": "Read More",
+    "learnMore": "Learn More",
+    "viewCaseStudy": "View Case Study",
+    "bookCall": "Book a Call",
+    "backHome": "Back to Home",
+    "submit": "Send Message",
+    "subscribe": "Subscribe",
+    "bannerTitle": "Ready to build something worth sharing?",
+    "bannerSubtitle": "Let's turn your vision into measurable growth."
+  },
+  "hero": {
+    "titleAccent": "worth",
+    "titleRest": "Every brand has a story. We make it",
+    "subtitle": "Full-service digital agency transforming ambitious businesses into market leaders through data-driven marketing and bold creative.",
+    "tagline": "Every brand has a story. We make it valuable."
+  },
+  "services": {
+    "sectionTitleAccent": "Services",
+    "sectionTitleRest": "What we do best",
+    "sectionSubtitle": "End-to-end solutions to grow your brand across every channel.",
+    "marketing": {
+      "title": "Marketing & Media Buying",
+      "description": "Data-driven campaigns across paid social, search, and programmatic channels."
+    },
+    "brand": {
+      "title": "Brand Identity",
+      "description": "Distinctive visual systems that capture your essence and stand out."
+    },
+    "motion": {
+      "title": "Motion Graphics",
+      "description": "Engaging animations and video content that bring your brand to life."
+    },
+    "web": {
+      "title": "Web Development",
+      "description": "Fast, beautiful websites and web apps built for conversion."
+    },
+    "content": {
+      "title": "Content Strategy",
+      "description": "Strategic content that educates, engages, and converts your audience."
+    }
+  },
+  "process": {
+    "titleAccent": "Process",
+    "titleRest": "How we work",
+    "subtitle": "A proven framework that delivers results at every stage.",
+    "step1": { "title": "Discover", "description": "We learn your business, audience, and goals through research and workshops." },
+    "step2": { "title": "Strategize", "description": "We craft a tailored roadmap aligned with your KPIs and budget." },
+    "step3": { "title": "Create", "description": "Our team designs, builds, and launches campaigns and assets." },
+    "step4": { "title": "Optimize", "description": "We measure, iterate, and scale what works for continuous growth." }
+  },
+  "about": {
+    "teaserTitleAccent": "About",
+    "teaserTitleRest": "Who we are",
+    "teaserText": "Worth is a full-service digital agency transforming ambitious businesses into market leaders through data-driven marketing and bold creative.",
+    "pageTitle": "About Us",
+    "breadcrumb": "About",
+    "whoWeAreTitle": "Transforming brands into market leaders",
+    "whoWeAreText": "Founded with a belief that every brand has a story worth telling, Worth partners with ambitious companies across the MENA region and beyond. We combine strategic thinking with world-class creative execution.",
+    "philosophyTitle": "Our Philosophy",
+    "philosophyText": "We believe great work starts with deep understanding. Every pixel, every word, and every dollar spent should move your business forward.",
+    "valuesTitleAccent": "Values",
+    "valuesTitleRest": "What drives us",
+    "value1": { "title": "Excellence", "description": "We hold ourselves to the highest standards in everything we deliver." },
+    "value2": { "title": "Transparency", "description": "Clear communication and honest reporting at every step." },
+    "value3": { "title": "Innovation", "description": "We stay ahead of trends to keep your brand competitive." },
+    "value4": { "title": "Partnership", "description": "Your success is our success — we're in this together." },
+    "teamTitle": "Meet the Team",
+    "teamSubtitle": "The creative minds behind Worth.",
+    "timelineTitle": "Our Journey",
+    "milestone1": { "year": "2018", "title": "Founded", "description": "Worth launched in Cairo with a vision for bold digital work." },
+    "milestone2": { "year": "2020", "title": "Regional Expansion", "description": "Opened partnerships across UAE and Saudi Arabia." },
+    "milestone3": { "year": "2022", "title": "50+ Clients", "description": "Reached milestone of 50 successful brand partnerships." },
+    "milestone4": { "year": "2025", "title": "Full-Service", "description": "Expanded into motion, web, and media buying under one roof." },
+    "clientsTitle": "Trusted by leading brands"
+  },
+  "testimonials": {
+    "titleAccent": "Testimonials",
+    "titleRest": "What clients say",
+    "subtitle": "Real results from real partnerships.",
+    "t1": { "name": "Sarah El-Masry", "role": "CMO, Nile Retail", "quote": "Worth transformed our brand presence. ROI on campaigns increased 3x within six months." },
+    "t2": { "name": "Omar Hassan", "role": "Founder, Cairo Fintech", "quote": "Their strategic approach to media buying saved us budget while doubling our leads." },
+    "t3": { "name": "Layla Al-Rashid", "role": "Director, Desert Hospitality", "quote": "The website they built is stunning and converts visitors into bookings consistently." }
+  },
+  "pricing": {
+    "pageTitle": "Pricing",
+    "breadcrumb": "Pricing",
+    "subtitle": "Transparent packages designed to scale with your ambitions.",
+    "currency": "Currency",
+    "mostPopular": "Most Popular",
+    "oneTime": "one-time",
+    "perMonth": "/month",
+    "launch": {
+      "name": "Launch",
+      "description": "Perfect for startups ready to make their mark.",
+      "features": ["Brand identity basics", "Landing page design", "Social media setup", "1 month support", "Basic analytics", "Email templates", "No media buying", "No motion graphics"]
+    },
+    "growth": {
+      "name": "Growth",
+      "description": "For growing businesses ready to scale their presence.",
+      "features": ["Full brand identity", "Multi-page website", "3-month marketing plan", "Paid media setup", "Content calendar", "Monthly reporting", "SEO optimization", "Priority support"]
+    },
+    "authority": {
+      "name": "Authority",
+      "description": "Comprehensive solution for established brands.",
+      "features": ["Complete brand system", "Custom web application", "6-month campaign strategy", "Full media buying", "Motion graphics package", "Dedicated account manager", "Advanced analytics", "Quarterly strategy reviews"]
+    },
+    "partner": {
+      "name": "Partner",
+      "description": "Ongoing partnership for continuous growth.",
+      "features": ["Unlimited revisions", "Dedicated creative team", "Monthly media management", "Weekly strategy calls", "All services included", "Priority production", "Custom reporting dashboard", "Annual brand audit"]
+    },
+    "faqTitle": "Frequently Asked Questions",
+    "faq1": { "q": "Can I switch plans later?", "a": "Yes. You can upgrade or adjust your package as your needs evolve. We'll prorate any differences." },
+    "faq2": { "q": "What's included in media buying?", "a": "We handle strategy, creative, setup, optimization, and reporting across Meta, Google, TikTok, and programmatic channels." },
+    "faq3": { "q": "Do you offer custom packages?", "a": "Absolutely. Contact us for a tailored proposal based on your specific goals and budget." },
+    "faq4": { "q": "What payment methods do you accept?", "a": "We accept bank transfers, credit cards, and installment plans for packages over EGP 50,000." }
+  },
+  "work": {
+    "pageTitle": "Our Work",
+    "breadcrumb": "Work",
+    "subtitle": "Case studies from brands we've helped grow.",
+    "filterAll": "All",
+    "filterService": "By Service",
+    "filterIndustry": "By Industry",
+    "nextProject": "Next Project",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "relatedWork": "Related Work",
+    "client": "Client",
+    "industry": "Industry",
+    "servicesUsed": "Services",
+    "year": "Year",
+    "gallery": "Gallery",
+    "noProjects": "No projects found",
+    "noProjectsDesc": "Try selecting a different tag or check back soon.",
+    "showingTag": "{{count}} projects tagged \"{{tag}}\""
+  },
+  "insights": {
+    "pageTitle": "Insights",
+    "breadcrumb": "Insights",
+    "subtitle": "Ideas, trends, and strategies from our team.",
+    "featured": "Featured",
+    "readArticle": "Read Article",
+    "newsletterTitle": "Stay in the loop",
+    "newsletterSubtitle": "Get the latest insights delivered to your inbox.",
+    "emailPlaceholder": "Your email address",
+    "relatedArticles": "Related Articles",
+    "by": "By",
+    "minRead": "min read",
+    "emptyTitle": "No articles yet",
+    "emptyDescription": "Check back soon for insights from our team."
+  },
+  "contact": {
+    "pageTitle": "Contact Us",
+    "breadcrumb": "Contact",
+    "subtitle": "Let's start a conversation about your next project.",
+    "formName": "Full Name",
+    "formEmail": "Email Address",
+    "formService": "Service Interested In",
+    "formMessage": "Your Message",
+    "selectService": "Select a service",
+    "modeMessage": "Send Message",
+    "modeCall": "Book a Call",
+    "formPhone": "Phone (optional)",
+    "formPhoneRequired": "Phone number",
+    "formPackage": "Package Interested In",
+    "selectPackage": "Select a package",
+    "preferredDate": "Preferred Date",
+    "preferredTime": "Preferred Time",
+    "timezone": "Timezone",
+    "successMessage": "Thank you! We'll be in touch soon.",
+    "errorMessage": "Something went wrong. Please try again.",
+    "submitting": "Sending...",
+    "validation": {
+      "nameMin": "Name must be at least 2 characters",
+      "emailInvalid": "Please enter a valid email address",
+      "messageMin": "Message must be at least 10 characters",
+      "phoneRequired": "Phone number is required to book a call",
+      "dateRequired": "Please select a preferred date",
+      "timeRequired": "Please select a preferred time"
+    },
+    "infoTitle": "Get in touch",
+    "infoEmail": "hello@worth.agency",
+    "infoPhone": "+20 100 000 0000",
+    "infoAddress": "Smart Village, Cairo, Egypt",
+    "officeHours": "Sun – Thu, 9AM – 6PM EET",
+    "bookingExternalHint": "Pick a time that works for you using our online calendar."
+  },
+  "serviceDetail": {
+    "overview": "Overview",
+    "included": "What's Included",
+    "ourProcess": "Our Process",
+    "relatedWork": "Related Work"
+  },
+  "footer": {
+    "tagline": "Every brand has a story. We make it valuable.",
+    "company": "Company",
+    "services": "Services",
+    "resources": "Resources",
+    "about": "About",
+    "careers": "Careers",
+    "contact": "Contact",
+    "marketing": "Marketing",
+    "brand": "Brand Identity",
+    "motion": "Motion Graphics",
+    "web": "Web Development",
+    "insights": "Insights",
+    "pricing": "Pricing",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Policy",
+    "copyright": "© {{year}} Worth Agency. All rights reserved."
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "cookiesTitle": "Cookie Policy",
+    "lastUpdated": "Last updated: May 2025"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved."
+  },
+  "projects": {
+    "nile-retail-rebrand": { "title": "Nile Retail Rebrand", "client": "Nile Retail", "industry": "Retail", "challenge": "Outdated brand failing to connect with younger consumers.", "solution": "Complete visual identity refresh with omnichannel rollout.", "results": "40% increase in brand recall and 25% sales uplift." },
+    "cairo-fintech-launch": { "title": "Cairo Fintech Launch", "client": "Cairo Pay", "industry": "Fintech", "challenge": "Zero awareness in a crowded payments market.", "solution": "Integrated launch campaign across digital and OOH.", "results": "50K app downloads in first month." },
+    "desert-hospitality-web": { "title": "Desert Hospitality Web", "client": "Desert Resorts", "industry": "Hospitality", "challenge": "Low direct booking rates through third-party platforms.", "solution": "Premium booking website with integrated CRM.", "results": "60% increase in direct bookings." },
+    "gulf-energy-motion": { "title": "Gulf Energy Motion", "client": "Gulf Energy", "industry": "Energy", "challenge": "Complex technical messaging for diverse stakeholders.", "solution": "Explainer video series and motion brand assets.", "results": "3x engagement on corporate channels." },
+    "wellness-brand-campaign": { "title": "Wellness Brand Campaign", "client": "Pure Life", "industry": "Health", "challenge": "Seasonal sales dips and low social engagement.", "solution": "Always-on content and performance media strategy.", "results": "2.5x ROAS across all channels." },
+    "tech-startup-identity": { "title": "Tech Startup Identity", "client": "Stackly", "industry": "Technology", "challenge": "Generic positioning in competitive SaaS space.", "solution": "Bold brand system and investor-ready deck design.", "results": "Successfully raised Series A funding." }
+  },
+  "articles": {
+    "data-driven-marketing-2025": { "title": "Data-Driven Marketing in 2025", "excerpt": "How AI and analytics are reshaping campaign strategy.", "author": "Ahmed Farouk", "date": "May 15, 2025", "tags": ["Marketing", "Analytics"], "body": "The marketing landscape continues to evolve at breakneck speed. In 2025, successful brands are those that treat data not as an afterthought but as the foundation of every decision.\n\nFrom predictive audience modeling to real-time creative optimization, the tools available today enable unprecedented precision. Yet technology alone isn't enough — it must be paired with human insight and creative excellence.\n\nAt Worth, we help clients build data infrastructures that inform strategy while leaving room for bold creative risks that break through the noise." },
+    "brand-storytelling-mena": { "title": "Brand Storytelling in MENA", "excerpt": "Cultural nuances that make or break regional campaigns.", "author": "Nour Ibrahim", "date": "April 28, 2025", "tags": ["Branding", "MENA"], "body": "The Middle East and North Africa represent one of the world's most diverse media markets. What resonates in Cairo may fall flat in Riyadh — and vice versa.\n\nEffective storytelling here requires deep cultural literacy, not just translation. Brands must understand local values, humor, and aspirations to earn genuine connection.\n\nWe've seen firsthand how campaigns rooted in authentic local insight outperform generic global templates every time." },
+    "motion-design-trends": { "title": "Motion Design Trends", "excerpt": "What's moving audiences in 2025.", "author": "Karim Saleh", "date": "April 10, 2025", "tags": ["Motion", "Design"], "body": "Motion design continues to dominate digital experiences. From micro-interactions on apps to hero animations on landing pages, movement captures attention like nothing else.\n\nThis year, we're seeing a shift toward purposeful motion — animations that guide users rather than distract them. Subtle 3D elements, kinetic typography, and scroll-triggered reveals are leading the way." },
+    "web-performance-seo": { "title": "Web Performance & SEO", "excerpt": "Why speed is your best ranking factor.", "author": "Mona El-Sayed", "date": "March 22, 2025", "tags": ["Web", "SEO"], "body": "Google's Core Web Vitals have made performance a first-class ranking signal. Sites that load slowly lose visitors and search visibility alike.\n\nWe build with performance budgets from day one — optimized images, efficient code splitting, and edge caching ensure every Worth website delivers lightning-fast experiences." }
+  },
+  "team": {
+    "member1": { "name": "Ahmed Farouk", "role": "CEO & Founder" },
+    "member2": { "name": "Nour Ibrahim", "role": "Creative Director" },
+    "member3": { "name": "Karim Saleh", "role": "Head of Motion" },
+    "member4": { "name": "Mona El-Sayed", "role": "Lead Developer" }
+  },
+  "servicePages": {
+    "marketing-media-buying": {
+      "title": "Marketing & Media Buying",
+      "overview": "We plan, launch, and optimize paid campaigns across every major platform — turning ad spend into measurable growth.",
+      "features": ["Campaign strategy & planning", "Meta, Google & TikTok ads", "Programmatic display", "Creative production", "A/B testing & optimization", "Monthly performance reports"],
+      "steps": ["Audit & goal setting", "Audience research", "Creative development", "Launch & monitor", "Scale winners"]
+    },
+    "brand-identity": {
+      "title": "Brand Identity",
+      "overview": "From logo to full visual systems, we craft identities that capture your essence and resonate with your audience.",
+      "features": ["Logo design", "Color & typography systems", "Brand guidelines", "Stationery & collateral", "Social media templates", "Packaging design"],
+      "steps": ["Brand discovery workshop", "Concept exploration", "Refinement & approval", "Guidelines creation", "Asset delivery"]
+    },
+    "motion-graphics": {
+      "title": "Motion Graphics",
+      "overview": "Engaging animations, explainer videos, and motion assets that bring your brand story to life across every screen.",
+      "features": ["2D & 3D animation", "Explainer videos", "Social media motion", "Logo animations", "Product demos", "Event visuals"],
+      "steps": ["Script & storyboard", "Style frames", "Animation production", "Sound design", "Final delivery"]
+    },
+    "web-development": {
+      "title": "Web Development",
+      "overview": "Fast, accessible, and conversion-focused websites and web applications built with modern technology.",
+      "features": ["Custom website design", "Next.js & React development", "E-commerce solutions", "CMS integration", "Performance optimization", "Ongoing maintenance"],
+      "steps": ["UX wireframing", "UI design", "Development", "QA & testing", "Launch & support"]
+    }
+  }
+}

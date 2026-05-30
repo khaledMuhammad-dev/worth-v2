@@ -1,0 +1,16 @@
+---
+description: Always verify TypeScript and production build before finishing work
+alwaysApply: true
+---
+
+# Verify types and build
+
+After making code changes in this project, **always** confirm the app compiles and builds:
+
+1. Run `npm run build` (or at minimum `npx tsc --noEmit` if the change is type-only).
+2. Fix any TypeScript, ESLint, or Tailwind/PostCSS errors before considering the task done.
+3. If `npm run dev` was failing, re-check that the dev server compiles cleanly after fixes.
+
+Do not skip this step for CSS, config, or dependency updates — Tailwind `@apply` and custom theme tokens can fail at build time even when TS passes.
+
+When adding Tailwind utilities in `globals.css` via `@apply`, prefer `theme("colors.sop.*")` / raw CSS for nested `sop` palette tokens if `@apply` reports the class does not exist.
