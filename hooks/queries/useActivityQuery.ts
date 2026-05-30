@@ -10,6 +10,8 @@ interface ActivityFilter extends Record<string, unknown> {
   to?:       string
   page?:     number
   pageSize?: number
+  search?:   string
+  sort?:     string
 }
 
 export function useActivityQuery(filter: ActivityFilter = {}) {

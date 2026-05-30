@@ -15,6 +15,12 @@ export interface RowAction {
   disabled?:  boolean
 }
 
+export function filterRowActions(
+  actions: (RowAction | false | null | undefined)[]
+): RowAction[] {
+  return actions.filter((a): a is RowAction => !!a)
+}
+
 interface DataTableRowActionsProps {
   actions: RowAction[]
 }

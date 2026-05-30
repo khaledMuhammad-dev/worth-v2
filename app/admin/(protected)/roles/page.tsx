@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRolesQuery } from '@/hooks/queries/useRolesQuery'
 import { useUpdateRolePerms } from '@/hooks/mutations/useUpdateRolePerms'
-import { PERMISSION_GROUPS, ALL_PERMISSIONS } from '@/lib/rbac/permissions'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSION_GROUPS, ALL_PERMISSIONS, PERMISSIONS } from '@/lib/rbac/permissions'
 import { PageHeader } from '@/components/admin/shared/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -16,6 +17,7 @@ const EDITABLE_ROLES = ['admin', 'editor', 'viewer']
 
 export default function RolesPage() {
   const { t } = useTranslation('admin')
+  const canUpdate = useCan(PERMISSIONS.ROLES_UPDATE)
   const { data, isLoading } = useRolesQuery()
   const updatePerms = useUpdateRolePerms()
 
@@ -29,6 +31,7 @@ export default function RolesPage() {
   }
 
   function togglePerm(roleId: string, permission: string) {
+    if (!canUpdate) return
     const current = getEffectivePerms(roleId)
     const updated = new Set(current)
     if (updated.has(permission)) { updated.delete(permission) } else { updated.add(permission) }
@@ -72,7 +75,7 @@ export default function RolesPage() {
                     </Badge>
                   )}
                 </div>
-                {hasPending && (
+                {hasPending && canUpdate && (
                   <Button
                     size="sm"
                     onClick={() => saveRole(roleId)}
@@ -103,6 +106,7 @@ export default function RolesPage() {
                               checked={checked}
                               onCheckedChange={() => togglePerm(roleId, perm)}
                               id={`${roleId}-${perm}`}
+                              disabled={!canUpdate}
                             />
                             <label
                               htmlFor={`${roleId}-${perm}`}

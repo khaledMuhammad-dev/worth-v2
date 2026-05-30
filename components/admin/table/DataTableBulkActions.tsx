@@ -12,6 +12,12 @@ export interface BulkAction {
   disabled?:      boolean
 }
 
+export function filterBulkActions(
+  actions: (BulkAction | false | null | undefined)[]
+): BulkAction[] {
+  return actions.filter((a): a is BulkAction => !!a)
+}
+
 interface DataTableBulkActionsProps {
   selectedCount: number
   actions:       BulkAction[]

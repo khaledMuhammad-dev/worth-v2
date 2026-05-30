@@ -33,6 +33,9 @@ import { queryKeys } from '@/lib/query-keys'
 import { toast } from 'sonner'
 import { useBrandsQuery } from '@/hooks/queries/useBrandsQuery'
 import { brandSchema, type Brand, type BrandInput } from '@/schemas/brand.schema'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
 
 const DEFAULT_VALUES: BrandInput = {
   name: '', logoUrl: '', websiteUrl: '', order: 0, isActive: true,
@@ -42,10 +45,12 @@ function SortableBrandCard({
   brand,
   onEdit,
   onDelete,
+  canEdit,
 }: {
   brand: Brand
   onEdit: (brand: Brand) => void
   onDelete: (id: string) => void
+  canEdit: boolean
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: brand.id })
 
@@ -95,6 +100,7 @@ function SortableBrandCard({
         )}
       </div>
 
+      {canEdit && (
       <div className="absolute top-2 end-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <Button
           variant="secondary"
@@ -113,6 +119,7 @@ function SortableBrandCard({
           <Trash2 className="h-3.5 w-3.5 text-red-500" />
         </Button>
       </div>
+      )}
     </Card>
   )
 }
@@ -208,6 +215,7 @@ function BrandFormSheet({
 
 export default function BrandsPage() {
   const { t } = useTranslation('admin')
+  const canEdit = useCan(PERMISSIONS.CONTENT_ABOUT_EDIT)
   const { data, isLoading } = useBrandsQuery()
   const qc = useQueryClient()
 
@@ -278,10 +286,12 @@ export default function BrandsPage() {
   return (
     <div>
       <PageHeader title={t('brands.title')}>
-        <Button onClick={() => { setEditBrand(undefined); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('brands.newBrand')}
-        </Button>
+        <Can permission={PERMISSIONS.CONTENT_ABOUT_EDIT}>
+          <Button onClick={() => { setEditBrand(undefined); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('brands.newBrand')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DebouncedSearchField
@@ -301,7 +311,7 @@ export default function BrandsPage() {
           title={search ? t('common.noResults') : t('brands.noBrands')}
           description={search ? undefined : t('brands.addFirst')}
           icon={search ? 'search' : 'file'}
-          action={!search ? { label: t('brands.newBrand'), onClick: () => setFormOpen(true) } : undefined}
+          action={!search && canEdit ? { label: t('brands.newBrand'), onClick: () => setFormOpen(true) } : undefined}
         />
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -316,6 +326,7 @@ export default function BrandsPage() {
                   brand={brand}
                   onEdit={(b) => { setEditBrand(b); setFormOpen(true) }}
                   onDelete={setDeleteId}
+                  canEdit={canEdit}
                 />
               ))}
             </div>

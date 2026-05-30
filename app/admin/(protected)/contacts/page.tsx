@@ -23,9 +23,12 @@ import {
 import { Eye, Loader2 } from 'lucide-react'
 import { useContactsQuery } from '@/hooks/queries/useContactsQuery'
 import { useUpdateContact } from '@/hooks/mutations/useUpdateContact'
+import { useTableParams } from '@/hooks/useTableParams'
 import { contactUpdateSchema } from '@/schemas/contact-submission.schema'
 import type { ContactSubmission, ContactStatus } from '@/schemas/contact-submission.schema'
 import { formatCairo } from '@/lib/utils/timezone'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
 import type { z } from 'zod'
 
 type ContactUpdateForm = z.infer<typeof contactUpdateSchema>
@@ -43,10 +46,12 @@ function ContactDetailSheet({
   contact,
   open,
   onClose,
+  canEdit,
 }: {
   contact: ContactSubmission | null
   open: boolean
   onClose: () => void
+  canEdit: boolean
 }) {
   const { t } = useTranslation('admin')
   const updateMutation = useUpdateContact(contact?.id ?? '')
@@ -134,6 +139,7 @@ function ContactDetailSheet({
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
+          <fieldset disabled={!canEdit} className="space-y-4 disabled:opacity-60">
           <FormField label={t('contacts.status')} required error={errors.status?.message}>
             <Controller
               name="status"
@@ -170,22 +176,28 @@ function ContactDetailSheet({
             <Textarea {...register('adminNotes')} rows={4} maxLength={1000} />
           </FormField>
 
-          <Button type="submit" className="w-full" disabled={updateMutation.isPending}>
-            {updateMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              t('common.save')
-            )}
-          </Button>
+          {canEdit && (
+            <Button type="submit" className="w-full" disabled={updateMutation.isPending}>
+              {updateMutation.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                t('common.save')
+              )}
+            </Button>
+          )}
+          </fieldset>
         </form>
       </SheetContent>
     </Sheet>
   )
 }
 
+const DEFAULTS = { search: '', sort: '' }
+
 export default function ContactsAdminPage() {
   const { t } = useTranslation('admin')
-  const [search, setSearch] = useState('')
+  const canEdit = useCan(PERMISSIONS.CONTENT_CONTACT_EDIT)
+  const { params, setParams, parseSortParam, serializeSortState } = useTableParams(DEFAULTS)
   const [selected, setSelected] = useState<ContactSubmission | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
 
@@ -260,14 +272,17 @@ export default function ContactsAdminPage() {
         isLoading={isLoading}
         totalCount={contacts.length}
         onRowClick={openContact}
-        onSearchChange={setSearch}
-        externalSearch={search}
+        onSearchChange={(q) => setParams({ search: q })}
+        externalSearch={params.search}
+        sorting={parseSortParam(params.sort)}
+        onSortingChange={(s) => setParams({ sort: serializeSortState(s) })}
         searchPlaceholder={`${t('common.search')} submissions...`}
       />
 
       <ContactDetailSheet
         contact={selected}
         open={sheetOpen}
+        canEdit={canEdit}
         onClose={() => {
           setSheetOpen(false)
           setSelected(null)

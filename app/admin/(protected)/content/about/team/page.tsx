@@ -44,6 +44,11 @@ import { queryKeys } from '@/lib/query-keys'
 import { toast } from 'sonner'
 import { useTeamQuery} from '@/hooks/queries/useTeamQuery'
 import { teamMemberSchema, type TeamMember, type TeamMemberInput } from '@/schemas/team.schema'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
+import { filterRowActions } from '@/components/admin/table/DataTableRowActions'
+import { filterBulkActions } from '@/components/admin/table/DataTableBulkActions'
 
 const DEFAULT_VALUES: TeamMemberInput = {
   nameEN: '', nameAR: '', roleEN: '', roleAR: '', bioEN: '', bioAR: '',
@@ -270,6 +275,7 @@ function TeamFormSheet({
 
 export default function TeamPage() {
   const { t } = useTranslation('admin')
+  const canEdit = useCan(PERMISSIONS.CONTENT_ABOUT_EDIT)
   const { data, isLoading } = useTeamQuery()
   const qc = useQueryClient()
 
@@ -354,24 +360,24 @@ export default function TeamPage() {
       enableHiding: false,
       cell: ({ row }) => (
         <DataTableRowActions
-          actions={[
-            {
+          actions={filterRowActions([
+            canEdit && {
               label: t('common.edit'),
               icon: Pencil,
               onClick: () => { setEditMember(row.original); setFormOpen(true) },
             },
-            {
+            canEdit && {
               label: t('common.delete'),
               icon: Trash2,
               variant: 'destructive' as const,
               onClick: () => setDeleteId(row.original.id),
               separator: true,
             },
-          ]}
+          ])}
         />
       ),
     },
-  ], [t])
+  ], [t, canEdit])
 
   const allColumns = useMemo((): ColumnDef<TeamMember, unknown>[] => [
     {
@@ -507,10 +513,12 @@ export default function TeamPage() {
   return (
     <div>
       <PageHeader title={t('team.title')}>
-        <Button onClick={() => { setEditMember(undefined); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('team.newMember')}
-        </Button>
+        <Can permission={PERMISSIONS.CONTENT_ABOUT_EDIT}>
+          <Button onClick={() => { setEditMember(undefined); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('team.newMember')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DataTableToolbar
@@ -524,24 +532,24 @@ export default function TeamPage() {
       <DataTableBulkActions
         selectedCount={selectedRows.length}
         onClear={clearSelection}
-        actions={[
-          {
+        actions={filterBulkActions([
+          canEdit && {
             label: t('team.bulkActivate'),
             icon: ToggleRight,
             onClick: () => { bulkUpdateActive(true); clearSelection() },
           },
-          {
+          canEdit && {
             label: t('team.bulkDeactivate'),
             icon: ToggleLeft,
             onClick: () => { bulkUpdateActive(false); clearSelection() },
           },
-          {
+          canEdit && {
             label: t('team.bulkDelete'),
             icon: Trash2,
             isDestructive: true,
             onClick: () => setBulkDeleteOpen(true),
           },
-        ]}
+        ])}
       />
 
       <div className={cn(

@@ -18,11 +18,17 @@ import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { queryKeys } from '@/lib/query-keys'
 import type { WorkProject } from '@/schemas/work-project.schema'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
+import { filterRowActions } from '@/components/admin/table/DataTableRowActions'
 
 export default function WorkProjectsPage() {
   const { t } = useTranslation('admin')
   const router = useRouter()
   const qc = useQueryClient()
+  const canUpdate = useCan(PERMISSIONS.CONTENT_WORK_EDIT)
+  const canDelete = useCan(PERMISSIONS.CONTENT_WORK_EDIT)
 
   const [search, setSearch] = useState('')
   const [deleteSlug, setDeleteSlug] = useState<string | null>(null)
@@ -110,20 +116,20 @@ export default function WorkProjectsPage() {
       enableHiding: false,
       cell: ({ row }) => (
         <DataTableRowActions
-          actions={[
-            {
+          actions={filterRowActions([
+            canUpdate && {
               label: t('common.edit'),
               icon: Pencil,
               onClick: () => router.push(`/admin/content/work/${row.original.slug}`),
             },
-            {
+            canDelete && {
               label: t('common.delete'),
               icon: Trash2,
               variant: 'destructive' as const,
               onClick: () => setDeleteSlug(row.original.slug),
               separator: true,
             },
-          ]}
+          ])}
         />
       ),
     },
@@ -132,10 +138,12 @@ export default function WorkProjectsPage() {
   return (
     <div>
       <PageHeader title={t('work.title')}>
-        <Button onClick={() => router.push('/admin/content/work/new')}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('work.newProject')}
-        </Button>
+        <Can permission={PERMISSIONS.CONTENT_WORK_EDIT}>
+          <Button onClick={() => router.push('/admin/content/work/new')}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('work.newProject')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DataTable

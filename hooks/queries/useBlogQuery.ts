@@ -10,6 +10,7 @@ interface BlogFilter extends Record<string, unknown> {
   search?:   string
   page?:     number
   pageSize?: number
+  sort?:     string
 }
 
 interface BlogListResponse {
@@ -28,6 +29,7 @@ export function useBlogListQuery(filter: BlogFilter = {}) {
       if (filter.search)   params.set('search', filter.search)
       if (filter.page)     params.set('page', String(filter.page))
       if (filter.pageSize) params.set('pageSize', String(filter.pageSize))
+      if (filter.sort)     params.set('sort', filter.sort)
       const res = await authFetch(`/api/admin/blog?${params}`)
       if (!res.ok) throw Object.assign(new Error('Failed to fetch blog posts'), { status: res.status })
       return res.json()

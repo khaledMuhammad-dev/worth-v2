@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 import { useSidebarCollapsed, useUIStore } from '@/stores/ui.store'
 import { useCurrentUser, useAuthStore } from '@/stores/auth.store'
 import { usePermissionsStore } from '@/stores/permissions.store'
-import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { PERMISSIONS, type PermissionKey } from '@/lib/rbac/permissions'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -90,11 +90,11 @@ function NavLink({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
   const { t } = useTranslation('admin')
   const user = useCurrentUser()
   const isAuthLoading = useAuthStore((s) => s.isLoading)
-  const checkPermission = usePermissionsStore((s) => s.checkPermission)
+  const allowed = usePermissionsStore((s) =>
+    item.permission ? s.checkPermission(user, item.permission as PermissionKey) : true
+  )
 
-  // While auth is initialising, show all links (API routes are still protected server-side).
-  // Once loaded, hide items the user has no permission for.
-  if (!isAuthLoading && item.permission && !checkPermission(user, item.permission as never)) return null
+  if (!isAuthLoading && item.permission && !allowed) return null
 
   const isActive = item.exact
     ? pathname === item.href

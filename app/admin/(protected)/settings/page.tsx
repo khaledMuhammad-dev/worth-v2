@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { updatePassword, reauthenticateWithCredential, EmailAuthProvider } from 'firebase/auth'
 import { auth } from '@/lib/firebase/client'
 import { useRouter } from 'next/navigation'
-import { useCurrentUser } from '@/stores/auth.store'
+import { useCurrentUser, useAuthStore } from '@/stores/auth.store'
 import { useUpdateUser } from '@/hooks/mutations/useUpdateUser'
 import { useExportBackup } from '@/hooks/mutations/useExportBackup'
 import { authFetch } from '@/lib/auth/token'
@@ -59,7 +59,14 @@ export default function SettingsPage() {
 
   async function onProfileSubmit(data: z.infer<typeof profileSchema>) {
     if (!user) return
-    updateUser.mutate({ uid: user.uid, data })
+    updateUser.mutate({ uid: user.uid, data }, {
+      onSuccess: (result) => {
+        // Refresh the auth store so the sidebar avatar/name update immediately.
+        const fresh = result?.user ?? data
+        useAuthStore.getState().updateUser(fresh)
+        profileForm.reset({ displayName: fresh.displayName ?? data.displayName, photoURL: fresh.photoURL ?? data.photoURL })
+      },
+    })
   }
 
   async function onPasswordSubmit(data: z.infer<typeof passwordSchema>) {

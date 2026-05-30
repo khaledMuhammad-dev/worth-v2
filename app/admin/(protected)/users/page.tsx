@@ -16,22 +16,37 @@ import { useUsersQuery } from '@/hooks/queries/useUsersQuery'
 import { useDeleteUser } from '@/hooks/mutations/useDeleteUser'
 import { useUpdateUser } from '@/hooks/mutations/useUpdateUser'
 import { useBulkUsersAction } from '@/hooks/mutations/useBulkUsersAction'
+import { useTableParams } from '@/hooks/useTableParams'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
+import { filterRowActions } from '@/components/admin/table/DataTableRowActions'
+import { filterBulkActions } from '@/components/admin/table/DataTableBulkActions'
 import { formatRelative } from '@/lib/utils/timezone'
 import type { AdminUser } from '@/lib/rbac/types'
+
+const DEFAULTS = { page: 1, pageSize: 25, search: '', sort: '' }
 
 export default function UsersPage() {
   const { t } = useTranslation('admin')
   const router = useRouter()
 
-  const [page, setPage]         = useState(1)
-  const [pageSize, setPageSize] = useState(25)
-  const [search, setSearch]     = useState('')
+  const { params, setParams, parseSortParam, serializeSortState } = useTableParams(DEFAULTS)
   const [deleteUid, setDeleteUid] = useState<string | null>(null)
 
-  const { data, isLoading } = useUsersQuery({ page, pageSize, search })
-  const deleteUser   = useDeleteUser()
-  const updateUser   = useUpdateUser()
-  const bulkAction   = useBulkUsersAction()
+  const { data, isLoading } = useUsersQuery({
+    page:     params.page,
+    pageSize: params.pageSize,
+    search:   params.search || undefined,
+    sort:     params.sort   || undefined,
+  })
+  const deleteUser = useDeleteUser()
+  const updateUser = useUpdateUser()
+  const bulkAction = useBulkUsersAction()
+
+  const canCreate = useCan(PERMISSIONS.USERS_CREATE)
+  const canUpdate = useCan(PERMISSIONS.USERS_UPDATE)
+  const canDelete = useCan(PERMISSIONS.USERS_DELETE)
 
   const columns: ColumnDef<AdminUser>[] = [
     {
@@ -71,33 +86,33 @@ export default function UsersPage() {
     {
       id: 'actions',
       enableHiding: false,
-      cell: ({ row }) => (
+      cell: ({ row }) => row.original.uid === 'DADQhmo3AdcANFYOL16WyHafSdZ2' ? null : (
         <DataTableRowActions
-          actions={[
+          actions={filterRowActions([
             {
               label: t('common.view'),
               icon: Eye,
               onClick: () => router.push(`/admin/users/${row.original.uid}`),
             },
-            {
+            canUpdate && {
               label: t('common.edit'),
               icon: Pencil,
               onClick: () => router.push(`/admin/users/${row.original.uid}`),
             },
-            {
+            canUpdate && {
               label: row.original.isActive ? t('users.deactivate') : t('users.activate'),
               icon: row.original.isActive ? UserX : UserCheck,
               onClick: () => updateUser.mutate({ uid: row.original.uid, data: { isActive: !row.original.isActive } }),
               separator: true,
             },
-            {
+            canDelete && {
               label: t('users.deleteUser'),
               icon: Trash2,
               variant: 'destructive' as const,
               onClick: () => setDeleteUid(row.original.uid),
               separator: true,
             },
-          ]}
+          ])}
         />
       ),
     },
@@ -106,10 +121,12 @@ export default function UsersPage() {
   return (
     <div>
       <PageHeader title={t('users.title')}>
-        <Button onClick={() => router.push('/admin/users/new')}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('users.newUser')}
-        </Button>
+        <Can permission={PERMISSIONS.USERS_CREATE}>
+          <Button onClick={() => router.push('/admin/users/new')}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('users.newUser')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DataTable
@@ -119,34 +136,34 @@ export default function UsersPage() {
         isLoading={isLoading}
         totalCount={data?.totalCount ?? 0}
         pageCount={data?.pageCount ?? 1}
-        page={page}
-        pageSize={pageSize}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        onSearchChange={setSearch}
-        externalSearch={search}
+        page={params.page}
+        pageSize={params.pageSize}
+        onPageChange={(p) => setParams({ page: p })}
+        onPageSizeChange={(s) => setParams({ pageSize: s })}
+        onSearchChange={(q) => setParams({ search: q })}
+        externalSearch={params.search}
+        sorting={parseSortParam(params.sort)}
+        onSortingChange={(s) => setParams({ sort: serializeSortState(s) })}
         onRowClick={(u) => router.push(`/admin/users/${u.uid}`)}
         searchPlaceholder={`${t('common.search')} users...`}
-        bulkActions={[
-          {
+        bulkActions={filterBulkActions([
+          canUpdate && {
             label: t('users.bulkActivate'),
             icon: UserCheck,
-            onClick: () => {
-              // bulk activate — called with selected rows from table
-            },
+            onClick: () => {},
           },
-          {
+          canUpdate && {
             label: t('users.bulkDeactivate'),
             icon: UserX,
             onClick: () => {},
           },
-          {
+          canDelete && {
             label: t('users.bulkDelete'),
             icon: Trash2,
             isDestructive: true,
             onClick: () => {},
           },
-        ]}
+        ])}
       />
 
       <ConfirmDialog

@@ -18,9 +18,14 @@ import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { queryKeys } from '@/lib/query-keys'
 import { cn } from '@/lib/utils'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
 
 export default function MediaPage() {
   const { t } = useTranslation('admin')
+  const canCreate = useCan(PERMISSIONS.MEDIA_CREATE)
+  const canDelete = useCan(PERMISSIONS.MEDIA_DELETE)
   const { data, isLoading } = useMediaQuery()
   const [search, setSearch]   = useState('')
   const [addOpen, setAddOpen] = useState(false)
@@ -73,10 +78,12 @@ export default function MediaPage() {
   return (
     <div>
       <PageHeader title={t('media.title')}>
-        <Button onClick={() => setAddOpen(true)}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('media.addUrl')}
-        </Button>
+        <Can permission={PERMISSIONS.MEDIA_CREATE}>
+          <Button onClick={() => setAddOpen(true)}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('media.addUrl')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DebouncedSearchField
@@ -96,7 +103,7 @@ export default function MediaPage() {
           title={t('media.noMedia')}
           description={t('media.addFirst')}
           icon={search ? 'search' : 'file'}
-          action={{ label: t('media.addUrl'), onClick: () => setAddOpen(true) }}
+          action={canCreate ? { label: t('media.addUrl'), onClick: () => setAddOpen(true) } : undefined}
         />
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
@@ -144,6 +151,7 @@ export default function MediaPage() {
                   size="icon"
                   className="h-7 w-7 bg-white/90 dark:bg-sop-overlay/90"
                   onClick={() => setDeleteId(item.id)}
+                  disabled={!canDelete}
                 >
                   <Trash2 className="h-3.5 w-3.5 text-red-500" />
                 </Button>

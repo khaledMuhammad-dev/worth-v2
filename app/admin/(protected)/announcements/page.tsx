@@ -26,6 +26,11 @@ import { FormField } from '@/components/admin/forms/FormField'
 import { ColorField } from '@/components/admin/forms/ColorField'
 import { DateTimeField } from '@/components/admin/forms/DateTimeField'
 import { formatCairo } from '@/lib/utils/timezone'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
+import { filterRowActions } from '@/components/admin/table/DataTableRowActions'
+import { filterBulkActions } from '@/components/admin/table/DataTableBulkActions'
 
 function AnnouncementFormDialog({
   open, onClose, announcement,
@@ -158,6 +163,9 @@ function AnnouncementFormDialog({
 
 export default function AnnouncementsPage() {
   const { t } = useTranslation('admin')
+  const canCreate = useCan(PERMISSIONS.ANNOUNCEMENTS_CREATE)
+  const canUpdate = useCan(PERMISSIONS.ANNOUNCEMENTS_UPDATE)
+  const canDelete = useCan(PERMISSIONS.ANNOUNCEMENTS_DELETE)
   const { data, isLoading } = useAnnouncementsQuery()
   const [formOpen, setFormOpen] = useState(false)
   const [editAnnouncement, setEditAnnouncement] = useState<Announcement | undefined>()
@@ -216,20 +224,20 @@ export default function AnnouncementsPage() {
       enableHiding: false,
       cell: ({ row }) => (
         <DataTableRowActions
-          actions={[
-            {
+          actions={filterRowActions([
+            canUpdate && {
               label: t('common.edit'),
               icon: Pencil,
               onClick: () => { setEditAnnouncement(row.original); setFormOpen(true) },
             },
-            {
+            canDelete && {
               label: t('common.delete'),
               icon: Trash2,
               variant: 'destructive' as const,
               onClick: () => setDeleteId(row.original.id),
               separator: true,
             },
-          ]}
+          ])}
         />
       ),
     },
@@ -238,10 +246,12 @@ export default function AnnouncementsPage() {
   return (
     <div>
       <PageHeader title={t('announcements.title')}>
-        <Button onClick={() => { setEditAnnouncement(undefined); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('announcements.new')}
-        </Button>
+        <Can permission={PERMISSIONS.ANNOUNCEMENTS_CREATE}>
+          <Button onClick={() => { setEditAnnouncement(undefined); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('announcements.new')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DataTable
@@ -250,11 +260,11 @@ export default function AnnouncementsPage() {
         data={announcements}
         isLoading={isLoading}
         searchPlaceholder={`${t('common.search')} announcements...`}
-        bulkActions={[
-          { label: t('announcements.bulkActivate'),   onClick: () => {} },
-          { label: t('announcements.bulkDeactivate'), onClick: () => {} },
-          { label: t('announcements.bulkDelete'),     isDestructive: true, onClick: () => {} },
-        ]}
+        bulkActions={filterBulkActions([
+          canUpdate && { label: t('announcements.bulkActivate'),   onClick: () => {} },
+          canUpdate && { label: t('announcements.bulkDeactivate'), onClick: () => {} },
+          canDelete && { label: t('announcements.bulkDelete'),     isDestructive: true, onClick: () => {} },
+        ])}
       />
 
       <AnnouncementFormDialog

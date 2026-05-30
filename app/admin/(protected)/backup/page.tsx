@@ -1,29 +1,30 @@
 'use client'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useCurrentUser } from '@/stores/auth.store'
 import { useExportBackup } from '@/hooks/mutations/useExportBackup'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
 import { PageHeader } from '@/components/admin/shared/PageHeader'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { EmptyState } from '@/components/admin/shared/EmptyState'
 import { Download, Loader2 } from 'lucide-react'
 
 export default function BackupPage() {
   const { t }  = useTranslation('admin')
-  const user   = useCurrentUser()
+  const canView   = useCan(PERMISSIONS.BACKUP_VIEW)
+  const canExport = useCan(PERMISSIONS.BACKUP_EXPORT)
   const exportBackup = useExportBackup()
   const [confirm, setConfirm] = useState('')
 
-  if (user?.role !== 'super_admin') {
+  if (!canView) {
     return (
       <div>
         <PageHeader title={t('backup.title')} />
-        <EmptyState
-          title={t('backup.superAdminOnly')}
-          description={t('backup.accessDeniedDesc')}
-        />
+        <p className="text-sm text-muted-foreground dark:text-sop-muted text-center py-16">
+          {t('common.accessDenied')}
+        </p>
       </div>
     )
   }
@@ -36,25 +37,28 @@ export default function BackupPage() {
         <h3 className="font-semibold mb-2 dark:text-sop-foreground">{t('backup.exportAll')}</h3>
         <p className="text-sm text-muted-foreground dark:text-sop-muted mb-4">{t('backup.exportDesc')}</p>
 
-        <div className="space-y-3">
-          <p className="text-xs text-muted-foreground dark:text-sop-muted">{t('settings.confirmAction')}</p>
-          <Input
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
-            placeholder={t('settings.confirmPlaceholder')}
-            className="max-w-xs font-mono"
-          />
-          <Button
-            onClick={() => exportBackup.mutate()}
-            disabled={confirm !== 'CONFIRM' || exportBackup.isPending}
-          >
-            {exportBackup.isPending ? (
-              <><Loader2 className="h-4 w-4 animate-spin me-2" />{t('backup.exporting')}</>
-            ) : (
-              <><Download className="h-4 w-4 me-2" />{t('backup.export')}</>
-            )}
-          </Button>
-        </div>
+        <Can permission={PERMISSIONS.BACKUP_EXPORT}>
+          <div className="space-y-3">
+            <p className="text-xs text-muted-foreground dark:text-sop-muted">{t('settings.confirmAction')}</p>
+            <Input
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              placeholder={t('settings.confirmPlaceholder')}
+              className="max-w-xs font-mono"
+              disabled={!canExport}
+            />
+            <Button
+              onClick={() => exportBackup.mutate()}
+              disabled={!canExport || confirm !== 'CONFIRM' || exportBackup.isPending}
+            >
+              {exportBackup.isPending ? (
+                <><Loader2 className="h-4 w-4 animate-spin me-2" />{t('backup.exporting')}</>
+              ) : (
+                <><Download className="h-4 w-4 me-2" />{t('backup.export')}</>
+              )}
+            </Button>
+          </div>
+        </Can>
       </Card>
     </div>
   )

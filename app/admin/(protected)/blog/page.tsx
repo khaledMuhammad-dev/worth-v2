@@ -16,27 +16,39 @@ import { Plus, Trash2, Eye, Pencil, Globe, GlobeLock } from 'lucide-react'
 import { useBlogListQuery } from '@/hooks/queries/useBlogQuery'
 import { useDeleteBlogPost } from '@/hooks/mutations/useDeleteBlogPost'
 import { useBulkBlogAction } from '@/hooks/mutations/useBulkBlogAction'
+import { useTableParams } from '@/hooks/useTableParams'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
+import { filterRowActions } from '@/components/admin/table/DataTableRowActions'
+import { filterBulkActions } from '@/components/admin/table/DataTableBulkActions'
 import { formatCairo } from '@/lib/utils/timezone'
 import type { BlogMeta } from '@/schemas/blog.schema'
+
+const DEFAULTS = { page: 1, pageSize: 10, search: '', sort: '', status: 'all' }
 
 export default function BlogListPage() {
   const { t } = useTranslation('admin')
   const router = useRouter()
 
-  const [page, setPage]         = useState(1)
-  const [pageSize, setPageSize] = useState(10)
-  const [search, setSearch]     = useState('')
-  const [status, setStatus]     = useState('all')
+  const { params, setParams, parseSortParam, serializeSortState } = useTableParams(DEFAULTS)
   const [deleteSlug, setDeleteSlug] = useState<string | null>(null)
 
   const { data, isLoading } = useBlogListQuery({
-    page,
-    pageSize,
-    search,
-    status: status === 'all' ? undefined : status,
+    page:     params.page,
+    pageSize: params.pageSize,
+    search:   params.search || undefined,
+    sort:     params.sort   || undefined,
+    status:   params.status === 'all' ? undefined : params.status,
   })
   const deleteMutation = useDeleteBlogPost()
   const bulkMutation   = useBulkBlogAction()
+
+  const canCreate  = useCan(PERMISSIONS.BLOG_CREATE)
+  const canView    = useCan(PERMISSIONS.BLOG_VIEW)
+  const canUpdate  = useCan(PERMISSIONS.BLOG_UPDATE)
+  const canDelete  = useCan(PERMISSIONS.BLOG_DELETE)
+  const canPublish = useCan(PERMISSIONS.BLOG_PUBLISH)
 
   const columns: ColumnDef<BlogMeta>[] = [
     {
@@ -102,25 +114,25 @@ export default function BlogListPage() {
       enableHiding: false,
       cell: ({ row }) => (
         <DataTableRowActions
-          actions={[
-            {
+          actions={filterRowActions([
+            canUpdate && {
               label: t('common.edit'),
               icon: Pencil,
               onClick: () => router.push(`/admin/blog/${row.original.slug}`),
             },
-            {
+            canView && {
               label: 'Revisions',
               icon: Eye,
               onClick: () => router.push(`/admin/blog/${row.original.slug}/revisions`),
             },
-            {
+            canDelete && {
               label: t('blog.delete') ?? t('common.delete'),
               icon: Trash2,
               variant: 'destructive' as const,
               onClick: () => setDeleteSlug(row.original.slug),
               separator: true,
             },
-          ]}
+          ])}
         />
       ),
     },
@@ -129,10 +141,12 @@ export default function BlogListPage() {
   return (
     <div>
       <PageHeader title={t('blog.title')}>
-        <Button onClick={() => router.push('/admin/blog/new')}>
-          <Plus className="h-4 w-4 me-2" />
-          {t('blog.newPost')}
-        </Button>
+        <Can permission={PERMISSIONS.BLOG_CREATE}>
+          <Button onClick={() => router.push('/admin/blog/new')}>
+            <Plus className="h-4 w-4 me-2" />
+            {t('blog.newPost')}
+          </Button>
+        </Can>
       </PageHeader>
 
       <DataTable
@@ -142,16 +156,21 @@ export default function BlogListPage() {
         isLoading={isLoading}
         totalCount={data?.totalCount ?? 0}
         pageCount={data?.pageCount ?? 1}
-        page={page}
-        pageSize={pageSize}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        onSearchChange={setSearch}
-        externalSearch={search}
+        page={params.page}
+        pageSize={params.pageSize}
+        onPageChange={(p) => setParams({ page: p })}
+        onPageSizeChange={(s) => setParams({ pageSize: s })}
+        onSearchChange={(q) => setParams({ search: q })}
+        externalSearch={params.search}
+        sorting={parseSortParam(params.sort)}
+        onSortingChange={(s) => setParams({ sort: serializeSortState(s) })}
         onRowClick={(p) => router.push(`/admin/blog/${p.slug}`)}
         searchPlaceholder={`${t('common.search')} posts...`}
         filterChildren={
-          <Select value={status} onValueChange={setStatus}>
+          <Select
+            value={params.status}
+            onValueChange={(v) => setParams({ status: v })}
+          >
             <SelectTrigger className="h-9 w-36">
               <SelectValue placeholder="All statuses" />
             </SelectTrigger>
@@ -163,24 +182,24 @@ export default function BlogListPage() {
             </SelectContent>
           </Select>
         }
-        bulkActions={[
-          {
+        bulkActions={filterBulkActions([
+          canPublish && {
             label: t('blog.bulkPublish'),
             icon: Globe,
             onClick: () => {},
           },
-          {
+          canPublish && {
             label: t('blog.bulkUnpublish'),
             icon: GlobeLock,
             onClick: () => {},
           },
-          {
+          canDelete && {
             label: t('blog.bulkDelete'),
             icon: Trash2,
             isDestructive: true,
             onClick: () => {},
           },
-        ]}
+        ])}
       />
 
       <ConfirmDialog

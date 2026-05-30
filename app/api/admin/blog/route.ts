@@ -17,6 +17,7 @@ export async function GET(request: NextRequest) {
   const pageSize = Number(searchParams.get('pageSize') ?? 10)
   const status   = searchParams.get('status')
   const search   = searchParams.get('search')
+  const sort     = searchParams.get('sort')
 
   try {
     let query = adminDb.collection(COLLECTIONS.BLOG_META).orderBy('createdAt', 'desc')
@@ -32,6 +33,17 @@ export async function GET(request: NextRequest) {
         (p.titleAR as string)?.toLowerCase().includes(s) ||
         (p.slug as string)?.toLowerCase().includes(s)
       )
+    }
+
+    if (sort) {
+      const [field, dir] = sort.split(':')
+      const desc = dir === 'desc'
+      posts = [...posts].sort((a, b) => {
+        const av = (a as Record<string, unknown>)[field] ?? ''
+        const bv = (b as Record<string, unknown>)[field] ?? ''
+        const cmp = String(av).localeCompare(String(bv))
+        return desc ? -cmp : cmp
+      })
     }
 
     const totalCount = posts.length

@@ -11,6 +11,8 @@ import { AdminErrorFallback } from '@/components/admin/shared/ErrorFallback'
 import { PushPermissionPrompt } from '@/components/admin/notifications/PushPermissionPrompt'
 import { FirebaseAuthSync } from '@/components/admin/auth/FirebaseAuthSync'
 import { PresenceTracker } from '@/components/admin/presence/PresenceTracker'
+import { PresenceListener } from '@/components/admin/presence/PresenceListener'
+import { PermissionsListener } from '@/components/admin/auth/PermissionsListener'
 import { Toaster } from '@/components/ui/sonner'
 import { AdminLanguageProvider } from '@/components/admin/layout/AdminLanguageProvider'
 import type { AdminUser } from '@/lib/rbac/types'
@@ -51,6 +53,8 @@ export default async function ProtectedLayout({ children }: { children: React.Re
             <PushPermissionPrompt />
             <FirebaseAuthSync />
             <PresenceTracker />
+            <PresenceListener />
+            <PermissionsListener />
             <Toaster richColors position="bottom-right" />
           </AdminLanguageProvider>
         </PermissionsProvider>

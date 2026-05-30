@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Search, Columns, LayoutGrid } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -33,13 +33,17 @@ export function DataTableToolbar<TData>({
   const [inputValue, setInputValue] = useState(searchValue)
   const debouncedSearch = useDebouncedValue(inputValue, SEARCH_DEBOUNCE_MS)
 
+  // Keep a stable ref so the effect below doesn't need onSearch as a dep.
+  const onSearchRef = useRef(onSearch)
+  useEffect(() => { onSearchRef.current = onSearch })
+
   useEffect(() => {
     setInputValue(searchValue)
   }, [searchValue])
 
   useEffect(() => {
-    onSearch(debouncedSearch)
-  }, [debouncedSearch, onSearch])
+    onSearchRef.current(debouncedSearch)
+  }, [debouncedSearch])
 
   const currentDensity = density[tableId] ?? 'comfortable'
 

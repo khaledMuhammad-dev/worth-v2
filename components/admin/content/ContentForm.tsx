@@ -17,6 +17,16 @@ import { PageHeader } from '@/components/admin/shared/PageHeader'
 import { useUIStore } from '@/stores/ui.store'
 import { Loader2 } from 'lucide-react'
 import { PageLoadingSkeleton } from '@/components/admin/shared/LoadingSkeleton'
+import type { PermissionKey } from '@/lib/rbac/permissions'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { usePermissionsStore } from '@/stores/permissions.store'
+import { useCurrentUser } from '@/stores/auth.store'
+
+const PAGE_EDIT_PERMISSION: Record<string, PermissionKey> = {
+  about:      PERMISSIONS.CONTENT_ABOUT_EDIT,
+  services:   PERMISSIONS.CONTENT_SERVICES_EDIT,
+  navigation: PERMISSIONS.CONTENT_NAV_EDIT,
+}
 
 interface ContentField {
   nameEN:   string
@@ -41,6 +51,11 @@ interface ContentFormProps {
 
 export function ContentForm({ page, siteHref, fields, includesSeo = true }: ContentFormProps) {
   const { t }  = useTranslation('admin')
+  const user = useCurrentUser()
+  const editPermission = PAGE_EDIT_PERMISSION[page]
+  const canEdit = usePermissionsStore((s) =>
+    editPermission ? s.checkPermission(user, editPermission) : true
+  )
   const { data, isLoading } = useContentQuery<Record<string, string>>(page)
   const saveMutation = useSaveContent(page)
   const setUnsaved = useUIStore((s) => s.setUnsavedChanges)
@@ -80,6 +95,7 @@ export function ContentForm({ page, siteHref, fields, includesSeo = true }: Cont
         </PageHeader>
 
         <form onSubmit={handleSubmit(onSubmit)}>
+          <fieldset disabled={!canEdit} className="disabled:opacity-60">
           <Tabs defaultValue="content">
             <TabsList className="mb-4">
               <TabsTrigger value="content">{t('forms.tabs.content')}</TabsTrigger>
@@ -150,13 +166,16 @@ export function ContentForm({ page, siteHref, fields, includesSeo = true }: Cont
             )}
           </Tabs>
 
-          <div className="flex justify-end mt-4">
-            <Button type="submit" disabled={!isDirty || saveMutation.isPending}>
-              {saveMutation.isPending ? (
-                <><Loader2 className="h-4 w-4 animate-spin me-2" />{t('common.saving')}</>
-              ) : t('common.save')}
-            </Button>
-          </div>
+          {canEdit && (
+            <div className="flex justify-end mt-4">
+              <Button type="submit" disabled={!isDirty || saveMutation.isPending}>
+                {saveMutation.isPending ? (
+                  <><Loader2 className="h-4 w-4 animate-spin me-2" />{t('common.saving')}</>
+                ) : t('common.save')}
+              </Button>
+            </div>
+          )}
+          </fieldset>
         </form>
       </div>
     </FormProvider>

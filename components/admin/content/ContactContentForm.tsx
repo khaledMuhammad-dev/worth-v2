@@ -28,6 +28,8 @@ import { PageLoadingSkeleton } from '@/components/admin/shared/LoadingSkeleton'
 import { useContentQuery } from '@/hooks/queries/useContentQuery'
 import { useSaveContent } from '@/hooks/mutations/useSaveContent'
 import { useUIStore } from '@/stores/ui.store'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
 import {
   contactContentSchema,
   mergeContactContent,
@@ -62,6 +64,7 @@ export function ContactContentForm() {
   const { t } = useTranslation('admin')
   const { data, isLoading } = useContentQuery<Record<string, unknown>>('contact')
   const saveMutation = useSaveContent('contact')
+  const canEdit = useCan(PERMISSIONS.CONTENT_CONTACT_EDIT)
   const setUnsaved = useUIStore((s) => s.setUnsavedChanges)
 
   const methods = useForm<ContactContentInput>({
@@ -116,6 +119,7 @@ export function ContactContentForm() {
         </PageHeader>
 
         <form onSubmit={handleSubmit(onSubmit)}>
+          <fieldset disabled={!canEdit} className="disabled:opacity-60 min-w-0">
           <Tabs defaultValue="hero">
             <TabsList className="mb-4 flex-wrap h-auto">
               <TabsTrigger value="hero">{t('contactContent.tabs.hero')}</TabsTrigger>
@@ -384,18 +388,21 @@ export function ContactContentForm() {
             </TabsContent>
           </Tabs>
 
-          <div className="mt-6 flex justify-end">
-            <Button type="submit" disabled={saveMutation.isPending || !isDirty}>
-              {saveMutation.isPending ? (
-                <>
-                  <Loader2 className="h-4 w-4 me-2 animate-spin" />
-                  {t('common.saving')}
-                </>
-              ) : (
-                t('common.save')
-              )}
-            </Button>
-          </div>
+          {canEdit && (
+            <div className="mt-6 flex justify-end">
+              <Button type="submit" disabled={saveMutation.isPending || !isDirty}>
+                {saveMutation.isPending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 me-2 animate-spin" />
+                    {t('common.saving')}
+                  </>
+                ) : (
+                  t('common.save')
+                )}
+              </Button>
+            </div>
+          )}
+          </fieldset>
         </form>
       </div>
     </FormProvider>

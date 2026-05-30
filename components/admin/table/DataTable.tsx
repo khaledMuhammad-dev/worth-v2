@@ -4,7 +4,7 @@ import {
   useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel,
   getPaginationRowModel, flexRender,
   type ColumnDef, type SortingState, type ColumnFiltersState,
-  type VisibilityState, type RowSelectionState,
+  type RowSelectionState, type Updater,
 } from '@tanstack/react-table'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/utils'
@@ -32,14 +32,16 @@ interface DataTableProps<TData> {
   pageSize?:        number
   onPageChange?:    (page: number) => void
   onPageSizeChange?: (size: number) => void
-  onRowClick?:      (row: TData) => void
-  bulkActions?:     BulkAction[]
+  onRowClick?:       (row: TData) => void
+  bulkActions?:      BulkAction[]
   searchPlaceholder?: string
-  emptyTitle?:      string
+  emptyTitle?:       string
   emptyDescription?: string
-  filterChildren?:  React.ReactNode
-  onSearchChange?:  (q: string) => void
-  externalSearch?:  string
+  filterChildren?:   React.ReactNode
+  onSearchChange?:   (q: string) => void
+  externalSearch?:   string
+  sorting?:          SortingState
+  onSortingChange?:  (sorting: SortingState) => void
 }
 
 export function DataTable<TData>({
@@ -48,8 +50,10 @@ export function DataTable<TData>({
   onPageChange, onPageSizeChange, onRowClick, bulkActions,
   searchPlaceholder, emptyTitle, emptyDescription, filterChildren,
   onSearchChange, externalSearch,
+  sorting: controlledSorting, onSortingChange,
 }: DataTableProps<TData>) {
-  const [sorting, setSorting] = useState<SortingState>([])
+  const [internalSorting, setInternalSorting] = useState<SortingState>([])
+  const sorting = controlledSorting ?? internalSorting
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState('')
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
@@ -106,7 +110,11 @@ export function DataTable<TData>({
       rowSelection,
       columnVisibility: colVisibility,
     },
-    onSortingChange:        setSorting,
+    onSortingChange: (updater: Updater<SortingState>) => {
+      const next = typeof updater === 'function' ? updater(sorting) : updater
+      if (!controlledSorting) setInternalSorting(next)
+      onSortingChange?.(next)
+    },
     onColumnFiltersChange:  setColumnFilters,
     onGlobalFilterChange:   setGlobalFilter,
     onRowSelectionChange:   setRowSelection,

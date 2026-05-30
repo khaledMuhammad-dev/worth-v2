@@ -73,8 +73,8 @@ export default function DashboardPage() {
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Left: Activity Feed */}
         <div className="lg:col-span-2 space-y-6">
-          <ActivityFeed />
           <ActiveUsersPanel />
+          <ActivityFeed />
         </div>
 
         {/* Right: Quick Actions + Checklist */}

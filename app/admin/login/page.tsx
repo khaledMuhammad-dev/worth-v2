@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label'
 import { Card } from '@/components/ui/card'
 import { Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { AuthTransitionOverlay } from '@/components/admin/shared/AuthTransitionOverlay'
 
 const loginSchema = z.object({
   email:    z.string().email('Invalid email address'),
@@ -74,6 +75,8 @@ function LoginForm() {
   }
 
   return (
+    <>
+    {isLoading && <AuthTransitionOverlay message="Signing in…" />}
     <div className="min-h-screen bg-surface dark:bg-sop-bg flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
@@ -145,6 +148,7 @@ function LoginForm() {
         </Card>
       </div>
     </div>
+    </>
   )
 }
 

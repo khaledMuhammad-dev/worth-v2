@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { useMobileDrawerOpen, useUIStore, useAdminLanguage } from '@/stores/ui.store'
 import { useCurrentUser } from '@/stores/auth.store'
 import { usePermissionsStore } from '@/stores/permissions.store'
-import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { PERMISSIONS, type PermissionKey } from '@/lib/rbac/permissions'
 import { AvatarWithFallback } from '@/components/admin/shared/AvatarWithFallback'
 import { cn } from '@/lib/utils'
 import {
@@ -40,14 +40,48 @@ const NAV_ITEMS = [
   { labelKey: 'nav.backup',       href: '/admin/backup',            icon: Download,        permission: PERMISSIONS.BACKUP_VIEW },
 ]
 
-export function AdminMobileDrawer({ onLogout }: { onLogout: () => void }) {
+function MobileNavLink({
+  item,
+  onNavigate,
+}: {
+  item: (typeof NAV_ITEMS)[number]
+  onNavigate: () => void
+}) {
   const { t } = useTranslation('admin')
   const pathname = usePathname()
+  const user = useCurrentUser()
+  const allowed = usePermissionsStore((s) =>
+    item.permission ? s.checkPermission(user, item.permission as PermissionKey) : true
+  )
+
+  if (item.permission && !allowed) return null
+
+  const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href)
+  const Icon = item.icon
+
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      className={cn(
+        'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',
+        isActive
+          ? 'bg-primary/10 text-primary font-medium border-s-2 border-primary'
+          : 'text-muted-foreground dark:text-sop-muted hover:bg-muted dark:hover:bg-sop-hover'
+      )}
+    >
+      <Icon className="h-4 w-4 shrink-0" />
+      {t(item.labelKey)}
+    </Link>
+  )
+}
+
+export function AdminMobileDrawer({ onLogout }: { onLogout: () => void }) {
+  const { t } = useTranslation('admin')
   const isOpen = useMobileDrawerOpen()
   const setOpen = useUIStore((s) => s.setSidebarMobileOpen)
   const user = useCurrentUser()
   const language = useAdminLanguage()
-  const checkPermission = usePermissionsStore((s) => s.checkPermission)
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
@@ -66,27 +100,13 @@ export function AdminMobileDrawer({ onLogout }: { onLogout: () => void }) {
 
         <ScrollArea className="flex-1 h-[calc(100vh-120px)] py-3">
           <div className="px-2 space-y-0.5">
-            {NAV_ITEMS.map((item) => {
-              if (item.permission && !checkPermission(user, item.permission as never)) return null
-              const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href)
-              const Icon = item.icon
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',
-                    isActive
-                      ? 'bg-primary/10 text-primary font-medium border-s-2 border-primary'
-                      : 'text-muted-foreground dark:text-sop-muted hover:bg-muted dark:hover:bg-sop-hover'
-                  )}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  {t(item.labelKey)}
-                </Link>
-              )
-            })}
+            {NAV_ITEMS.map((item) => (
+              <MobileNavLink
+                key={item.href}
+                item={item}
+                onNavigate={() => setOpen(false)}
+              />
+            ))}
           </div>
         </ScrollArea>
 

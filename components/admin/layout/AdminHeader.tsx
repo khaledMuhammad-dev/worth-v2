@@ -16,20 +16,12 @@ import { NotificationBell } from './NotificationBell'
 import { GlobalSearch } from './GlobalSearch'
 import { AvatarWithFallback } from '@/components/admin/shared/AvatarWithFallback'
 import { StatusBadge } from '@/components/admin/shared/StatusBadge'
-import { authFetch } from '@/lib/auth/token'
 
-export function AdminHeader() {
+export function AdminHeader({ onLogout }: { onLogout: () => void }) {
   const { t } = useTranslation('admin')
   const router = useRouter()
   const user = useCurrentUser()
   const setMobileOpen = useUIStore((s) => s.setSidebarMobileOpen)
-
-  async function handleLogout() {
-    try {
-      await authFetch('/api/admin/auth/session', { method: 'DELETE' })
-    } catch {}
-    router.push('/admin/login')
-  }
 
   return (
     <header className="h-14 border-b border-border-custom dark:border-sop-border bg-white dark:bg-sop-surface flex items-center px-4 gap-3 shrink-0">
@@ -82,7 +74,7 @@ export function AdminHeader() {
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={handleLogout}
+              onSelect={onLogout}
               className="text-red-600 dark:text-red-400 focus:text-red-600"
             >
               <LogOut className="h-4 w-4 me-2" />

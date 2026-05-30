@@ -10,7 +10,10 @@ import { AvatarWithFallback } from '@/components/admin/shared/AvatarWithFallback
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { useActivityQuery } from '@/hooks/queries/useActivityQuery'
-import { useCurrentUser } from '@/stores/auth.store'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
+import { Can } from '@/components/admin/auth/Can'
+import { useTableParams } from '@/hooks/useTableParams'
 import { formatCairo } from '@/lib/utils/timezone'
 import { authFetch } from '@/lib/auth/token'
 import { useQueryClient } from '@tanstack/react-query'
@@ -19,15 +22,21 @@ import { queryKeys } from '@/lib/query-keys'
 import { Trash2 } from 'lucide-react'
 import { ConfirmDialog } from '@/components/admin/shared/ConfirmDialog'
 
+const DEFAULTS = { page: 1, pageSize: 25, search: '', sort: '' }
+
 export default function ActivityPage() {
   const { t }  = useTranslation('admin')
-  const user   = useCurrentUser()
-  const [page, setPage]         = useState(1)
-  const [pageSize, setPageSize] = useState(25)
+
+  const { params, setParams, parseSortParam, serializeSortState } = useTableParams(DEFAULTS)
   const [selectedEntry, setSelectedEntry] = useState<Record<string, unknown> | null>(null)
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false)
 
-  const { data, isLoading } = useActivityQuery({ page, pageSize })
+  const { data, isLoading } = useActivityQuery({
+    page:     params.page,
+    pageSize: params.pageSize,
+    search:   params.search || undefined,
+    sort:     params.sort   || undefined,
+  })
   const qc = useQueryClient()
 
   async function handleClearOld() {
@@ -93,7 +102,7 @@ export default function ActivityPage() {
   return (
     <div>
       <PageHeader title={t('activity.title')}>
-        {user?.role === 'super_admin' && (
+        <Can permission={PERMISSIONS.ACTIVITY_DELETE}>
           <Button
             variant="secondary"
             size="sm"
@@ -103,7 +112,7 @@ export default function ActivityPage() {
             <Trash2 className="h-4 w-4 me-1.5" />
             {t('activity.clearOld')}
           </Button>
-        )}
+        </Can>
       </PageHeader>
 
       <DataTable
@@ -113,15 +122,18 @@ export default function ActivityPage() {
         isLoading={isLoading}
         totalCount={data?.totalCount ?? 0}
         pageCount={data?.pageCount ?? 1}
-        page={page}
-        pageSize={pageSize}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
+        page={params.page}
+        pageSize={params.pageSize}
+        onPageChange={(p) => setParams({ page: p })}
+        onPageSizeChange={(s) => setParams({ pageSize: s })}
+        onSearchChange={(q) => setParams({ search: q })}
+        externalSearch={params.search}
+        sorting={parseSortParam(params.sort)}
+        onSortingChange={(s) => setParams({ sort: serializeSortState(s) })}
         onRowClick={(entry) => setSelectedEntry(entry)}
         searchPlaceholder={`${t('common.search')} activity...`}
       />
 
-      {/* Detail Sheet */}
       <Sheet open={!!selectedEntry} onOpenChange={(o) => !o && setSelectedEntry(null)}>
         <SheetContent className="w-96 dark:bg-sop-surface dark:border-sop-border">
           <SheetHeader>

@@ -29,6 +29,8 @@ import { PageLoadingSkeleton } from '@/components/admin/shared/LoadingSkeleton'
 import { useContentQuery } from '@/hooks/queries/useContentQuery'
 import { useSaveContent } from '@/hooks/mutations/useSaveContent'
 import { useUIStore } from '@/stores/ui.store'
+import { useCan } from '@/hooks/useCan'
+import { PERMISSIONS } from '@/lib/rbac/permissions'
 import { slugify } from '@/lib/utils/slugify'
 import {
   pricingSchema,
@@ -115,6 +117,7 @@ export function PricingContentForm() {
   const { t } = useTranslation('admin')
   const { data, isLoading } = useContentQuery<PricingInput>('pricing')
   const saveMutation = useSaveContent('pricing')
+  const canEdit = useCan(PERMISSIONS.CONTENT_PRICING_EDIT)
   const setUnsaved = useUIStore((s) => s.setUnsavedChanges)
 
   const [editingPackageIndex, setEditingPackageIndex] = useState<number | null>(null)
@@ -263,6 +266,7 @@ export function PricingContentForm() {
         </PageHeader>
 
         <form onSubmit={handleSubmit(onSubmit)}>
+          <fieldset disabled={!canEdit} className="disabled:opacity-60 min-w-0">
           <Tabs defaultValue="hero">
             <TabsList className="mb-4 flex-wrap h-auto">
               <TabsTrigger value="hero">{t('pricingContent.tabs.hero')}</TabsTrigger>
@@ -591,18 +595,21 @@ export function PricingContentForm() {
             </TabsContent>
           </Tabs>
 
-          <div className="flex justify-end mt-4">
-            <Button type="submit" disabled={!isDirty || saveMutation.isPending}>
-              {saveMutation.isPending ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin me-2" />
-                  {t('common.saving')}
-                </>
-              ) : (
-                t('common.save')
-              )}
-            </Button>
-          </div>
+          {canEdit && (
+            <div className="flex justify-end mt-4">
+              <Button type="submit" disabled={!isDirty || saveMutation.isPending}>
+                {saveMutation.isPending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin me-2" />
+                    {t('common.saving')}
+                  </>
+                ) : (
+                  t('common.save')
+                )}
+              </Button>
+            </div>
+          )}
+          </fieldset>
         </form>
 
         <Sheet

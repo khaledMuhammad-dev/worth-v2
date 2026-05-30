@@ -33,3 +33,35 @@ export function computePresenceStatus(
 
   return 'active'
 }
+
+export function mapPresenceDoc(
+  uid: string,
+  data: Record<string, unknown>,
+  now = Date.now()
+): PresenceUser | null {
+  const lastInteractionAt = data.lastInteractionAt as string
+  const lastSeenAt = data.lastSeenAt as string
+  const status = computePresenceStatus(lastInteractionAt, lastSeenAt, now)
+  if (!status) return null
+
+  return {
+    uid,
+    displayName: (data.displayName as string) ?? '',
+    email:       (data.email as string) ?? '',
+    photoURL:    (data.photoURL as string) ?? '',
+    role:        (data.role as string) ?? '',
+    lastInteractionAt,
+    lastSeenAt,
+    status,
+  }
+}
+
+export function sortPresenceUsers(users: PresenceUser[]): PresenceUser[] {
+  return [...users].sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'active' ? -1 : 1
+    return (
+      new Date(b.lastInteractionAt).getTime() -
+      new Date(a.lastInteractionAt).getTime()
+    )
+  })
+}

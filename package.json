@@ -13,7 +13,8 @@
     "seed:super-admin": "node scripts/seed-super-admin.mjs",
     "seed:firebase": "node scripts/seed-firebase.mjs",
     "seed:firebase:force": "node scripts/seed-firebase.mjs --force",
-    "seed:dry": "DRY_RUN=true node scripts/seed-firebase.mjs"
+    "seed:dry": "DRY_RUN=true node scripts/seed-firebase.mjs",
+    "firebase:rules": "npx firebase-tools deploy --only firestore:rules"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

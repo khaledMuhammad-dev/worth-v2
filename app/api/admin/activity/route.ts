@@ -11,6 +11,8 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl
   const page     = Number(searchParams.get('page') ?? 1)
   const pageSize = Number(searchParams.get('pageSize') ?? 25)
+  const search   = searchParams.get('search')
+  const sort     = searchParams.get('sort')
 
   try {
     const ninetyDaysAgo = new Date()
@@ -46,6 +48,26 @@ export async function GET(request: NextRequest) {
       ...entry,
       userPhotoURL: (entry.userPhotoURL as string) || photoMap[entry.uid as string] || '',
     }))
+
+    if (search) {
+      const s = search.toLowerCase()
+      entries = entries.filter(e =>
+        (e.userDisplayName as string)?.toLowerCase().includes(s) ||
+        (e.action as string)?.toLowerCase().includes(s) ||
+        (e.resource as string)?.toLowerCase().includes(s)
+      )
+    }
+
+    if (sort) {
+      const [field, dir] = sort.split(':')
+      const desc = dir === 'desc'
+      entries = [...entries].sort((a, b) => {
+        const av = a[field] ?? ''
+        const bv = b[field] ?? ''
+        const cmp = String(av).localeCompare(String(bv))
+        return desc ? -cmp : cmp
+      })
+    }
 
     const totalCount = entries.length
     const pageCount  = Math.ceil(totalCount / pageSize)

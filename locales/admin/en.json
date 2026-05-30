@@ -98,6 +98,7 @@
     "showErrorDetails": "Show error details",
     "errorIdLabel": "Error ID: {{id}}",
     "accessDenied": "You don't have permission to view this page",
+    "accessDeniedDesc": "Your role no longer includes access to this section. Contact an administrator if you believe this is a mistake.",
     "success": "Success",
     "error": "Error",
     "warning": "Warning",
@@ -118,6 +119,9 @@
     "invalidCredentials": "Invalid email or password",
     "tooManyAttempts": "Too many attempts. Try again later.",
     "loginFailed": "Login failed. Please try again."
+  },
+  "auth": {
+    "accountDisabled": "Your account has been deactivated. You have been signed out."
   },
   "dashboard": {
     "title": "Dashboard",

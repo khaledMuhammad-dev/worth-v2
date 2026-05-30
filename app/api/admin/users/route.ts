@@ -17,6 +17,7 @@ export async function GET(request: NextRequest) {
   const pageSize = Number(searchParams.get('pageSize') ?? 25)
   const role     = searchParams.get('role')
   const search   = searchParams.get('search')
+  const sort     = searchParams.get('sort') // format: "field:asc" or "field:desc"
 
   try {
     let query = adminDb.collection(COLLECTIONS.USERS).orderBy('createdAt', 'desc')
@@ -34,6 +35,17 @@ export async function GET(request: NextRequest) {
     }
 
     users = users.filter(u => u.uid !== admin.uid)
+
+    if (sort) {
+      const [field, dir] = sort.split(':')
+      const desc = dir === 'desc'
+      users = [...users].sort((a, b) => {
+        const av = (a as unknown as Record<string, unknown>)[field] ?? ''
+        const bv = (b as unknown as Record<string, unknown>)[field] ?? ''
+        const cmp = String(av).localeCompare(String(bv))
+        return desc ? -cmp : cmp
+      })
+    }
 
     const totalCount = users.length
     const pageCount  = Math.ceil(totalCount / pageSize)
